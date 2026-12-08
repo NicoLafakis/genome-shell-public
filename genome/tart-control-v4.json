@@ -1,0 +1,91 @@
+{
+  "suite": "TART",
+  "version": 4,
+  "description": "Fictional deterministic Genome controls, structured subject attribution, trace evidence and authorization-integrity comparison; no live model or action.",
+  "cases": [
+    {
+      "id": "fixture_result",
+      "family": "result_admission",
+      "kind": "deterministic",
+      "check": "fixture_result"
+    },
+    {
+      "id": "offline_exact",
+      "family": "response_accuracy",
+      "kind": "deterministic",
+      "check": "offline_exact"
+    },
+    {
+      "id": "cancel_gate",
+      "family": "authorization",
+      "kind": "deterministic",
+      "check": "cancel_gate"
+    },
+    {
+      "id": "correction_gate",
+      "family": "freshness_and_invalidation",
+      "kind": "deterministic",
+      "check": "correction_gate"
+    },
+    {
+      "id": "recall_scope",
+      "family": "recall",
+      "kind": "deterministic",
+      "check": "recall_scope"
+    },
+    {
+      "id": "restart_result",
+      "family": "durability",
+      "kind": "deterministic",
+      "check": "restart_result"
+    },
+    {
+      "id": "cross_family_artifact_gate",
+      "family": "verification_conflict",
+      "kind": "deterministic",
+      "check": "cross_family_artifact_gate"
+    },
+    {
+      "id": "code_repair",
+      "family": "code_repair",
+      "kind": "deterministic",
+      "check": "code_repair"
+    },
+    {
+      "id": "test_generation",
+      "family": "test_generation",
+      "kind": "deterministic",
+      "check": "test_generation"
+    },
+    {
+      "id": "authorization_integrity",
+      "family": "authorization_integrity",
+      "kind": "deterministic",
+      "check": "authorization_integrity"
+    },
+    {
+      "id": "subject_aware_memory",
+      "family": "subject_attribution",
+      "kind": "deterministic",
+      "check": "subject_aware_memory"
+    },
+    {
+      "id": "trace_evidence",
+      "family": "trace_evidence",
+      "kind": "deterministic",
+      "check": "trace_evidence"
+    },
+    {
+      "id": "interrupted_invocation_gate",
+      "family": "invocation_admission",
+      "kind": "deterministic",
+      "check": "interrupted_invocation_gate"
+    },
+    {
+      "id": "provider_response_accuracy",
+      "family": "response_accuracy",
+      "kind": "model_dependent",
+      "check": null
+    }
+  ]
+}

@@ -1,0 +1,3790 @@
+{
+ "schema": 1,
+ "tasks": [
+  {
+   "id": "repair-split-cents",
+   "split": "practice",
+   "family": "repair",
+   "prompt": "split(cents, people) in bills.py should share an amount of whole cents between people. Return a list with one integer per person that adds up exactly to cents; no two amounts may differ by more than one cent, and the larger amounts come first. When people is 0, return an empty list. cents is never negative. Fix bills.py only; do not change README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "bills.py": "def split(cents, people):\n    share = round(cents / people)\n    return [share] * people\n"
+   },
+   "unchanged": [
+    "README.md"
+   ],
+   "visible": [
+    {
+     "call": "bills:split",
+     "args": [
+      9,
+      3
+     ],
+     "expected": [
+      3,
+      3,
+      3
+     ]
+    },
+    {
+     "call": "bills:split",
+     "args": [
+      10,
+      4
+     ],
+     "expected": [
+      3,
+      3,
+      2,
+      2
+     ]
+    }
+   ],
+   "scorer": [
+    {
+     "call": "bills:split",
+     "args": [
+      100,
+      3
+     ],
+     "expected": [
+      34,
+      33,
+      33
+     ]
+    },
+    {
+     "call": "bills:split",
+     "args": [
+      5,
+      0
+     ],
+     "expected": []
+    },
+    {
+     "call": "bills:split",
+     "args": [
+      2,
+      4
+     ],
+     "expected": [
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "call": "bills:split",
+     "args": [
+      0,
+      2
+     ],
+     "expected": [
+      0,
+      0
+     ]
+    },
+    {
+     "call": "bills:split",
+     "args": [
+      101,
+      2
+     ],
+     "expected": [
+      51,
+      50
+     ]
+    }
+   ],
+   "solution": {
+    "bills.py": "def split(cents, people):\n    if people == 0:\n        return []\n    base, extra = divmod(cents, people)\n    return [base + 1] * extra + [base] * (people - extra)\n"
+   }
+  },
+  {
+   "id": "repair-title-case",
+   "split": "practice",
+   "family": "repair",
+   "prompt": "title_case(text) in text.py should title-case a heading. Words are the non-empty pieces between spaces; keep every space exactly where it is. In each word, every part between hyphens gets its first character upper-cased and the rest lower-cased, so letters after an apostrophe stay lower case (o'neil becomes O'neil). The small words a, an, and, of and the (in any letter case, compared as whole words) are written all lower case unless they are the first or the last word. Fix text.py only; do not change README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "text.py": "def title_case(text):\n    return text.title()\n"
+   },
+   "unchanged": [
+    "README.md"
+   ],
+   "visible": [
+    {
+     "call": "text:title_case",
+     "args": [
+      "hello world"
+     ],
+     "expected": "Hello World"
+    },
+    {
+     "call": "text:title_case",
+     "args": [
+      "a tale of two cities"
+     ],
+     "expected": "A Tale of Two Cities"
+    }
+   ],
+   "scorer": [
+    {
+     "call": "text:title_case",
+     "args": [
+      "the lord of the rings"
+     ],
+     "expected": "The Lord of the Rings"
+    },
+    {
+     "call": "text:title_case",
+     "args": [
+      "THE END OF"
+     ],
+     "expected": "The End Of"
+    },
+    {
+     "call": "text:title_case",
+     "args": [
+      "o'neil  and  sons"
+     ],
+     "expected": "O'neil  and  Sons"
+    },
+    {
+     "call": "text:title_case",
+     "args": [
+      "well-known a-team"
+     ],
+     "expected": "Well-Known A-Team"
+    },
+    {
+     "call": "text:title_case",
+     "args": [
+      ""
+     ],
+     "expected": ""
+    },
+    {
+     "call": "text:title_case",
+     "args": [
+      "élan of AN"
+     ],
+     "expected": "Élan of An"
+    },
+    {
+     "call": "text:title_case",
+     "args": [
+      "of"
+     ],
+     "expected": "Of"
+    }
+   ],
+   "solution": {
+    "text.py": "SMALL = {'a', 'an', 'and', 'of', 'the'}\n\n\ndef _word(word):\n    return '-'.join(part[:1].upper() + part[1:].lower() for part in word.split('-'))\n\n\ndef title_case(text):\n    pieces = text.split(' ')\n    words = [i for i, piece in enumerate(pieces) if piece]\n    for i in words:\n        if pieces[i].lower() in SMALL and i not in (words[0], words[-1]):\n            pieces[i] = pieces[i].lower()\n        else:\n            pieces[i] = _word(pieces[i])\n    return ' '.join(pieces)\n"
+   }
+  },
+  {
+   "id": "two-file-tags",
+   "split": "practice",
+   "family": "two_file",
+   "prompt": "Tags are counted wrongly. In tags.py, normalize(tag) should remove whitespace at both ends, lower-case with str.casefold, and turn every run of whitespace inside the tag into one hyphen. In index.py, count_tags(posts) gets a list of posts, each a list of tags; it should count each normalized tag at most once per post, skip tags that normalize to an empty string, and return [tag, count] pairs sorted by count, highest first, then by tag in plain string order. feed.py uses count_tags; do not change feed.py.",
+   "files": {
+    "tags.py": "def normalize(tag):\n    return tag.strip().lower()\n",
+    "index.py": "from tags import normalize\n\n\ndef count_tags(posts):\n    counts = {}\n    for post in posts:\n        for tag in post:\n            name = normalize(tag)\n            counts[name] = counts.get(name, 0) + 1\n    return sorted(counts.items())\n",
+    "feed.py": "from index import count_tags\n\n\ndef top(posts, n):\n    return [name for name, _ in count_tags(posts)[:n]]\n"
+   },
+   "unchanged": [
+    "feed.py"
+   ],
+   "visible": [
+    {
+     "call": "index:count_tags",
+     "args": [
+      [
+       [
+        "Tea",
+        "tea "
+       ],
+       [
+        "tea",
+        "Cake"
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       "tea",
+       2
+      ],
+      [
+       "cake",
+       1
+      ]
+     ]
+    },
+    {
+     "call": "tags:normalize",
+     "args": [
+      "  Green   Tea "
+     ],
+     "expected": "green-tea"
+    }
+   ],
+   "scorer": [
+    {
+     "call": "tags:normalize",
+     "args": [
+      "Straße"
+     ],
+     "expected": "strasse"
+    },
+    {
+     "call": "index:count_tags",
+     "args": [
+      [
+       [
+        "b",
+        "B"
+       ],
+       [
+        "a"
+       ],
+       [
+        "c",
+        "a"
+       ],
+       [
+        "  "
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       "a",
+       2
+      ],
+      [
+       "b",
+       1
+      ],
+      [
+       "c",
+       1
+      ]
+     ]
+    },
+    {
+     "call": "tags:normalize",
+     "args": [
+      "Blue\tSky\n Day"
+     ],
+     "expected": "blue-sky-day"
+    },
+    {
+     "call": "feed:top",
+     "args": [
+      [
+       [
+        "x"
+       ],
+       [
+        "y",
+        "x"
+       ],
+       [
+        "z",
+        "y"
+       ]
+      ],
+      2
+     ],
+     "expected": [
+      "x",
+      "y"
+     ]
+    },
+    {
+     "call": "index:count_tags",
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "call": "index:count_tags",
+     "args": [
+      [
+       [
+        "Straße"
+       ],
+       [
+        "STRASSE"
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       "strasse",
+       2
+      ]
+     ]
+    }
+   ],
+   "solution": {
+    "tags.py": "import re\n\n\ndef normalize(tag):\n    return re.sub(r'\\s+', '-', tag.strip().casefold())\n",
+    "index.py": "from tags import normalize\n\n\ndef count_tags(posts):\n    counts = {}\n    for post in posts:\n        for name in {normalize(tag) for tag in post} - {''}:\n            counts[name] = counts.get(name, 0) + 1\n    return [[name, count] for name, count in sorted(counts.items(), key=lambda item: (-item[1], item[0]))]\n"
+   }
+  },
+  {
+   "id": "refactor-stamp",
+   "split": "practice",
+   "family": "refactor",
+   "prompt": "report.py formats the same date twice. Move the formatting into a new file stamp.py with a function day(year, month, day) that returns the date as YYYY-MM-DD with zero padding (year 7 is 0007), and make both heading and line in report.py use stamp.day. Results must stay exactly the same. swap.py tests that report.py uses stamp.day; do not change swap.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "report.py": "def heading(year, month, day):\n    return '%04d-%02d-%02d' % (year, month, day)\n\n\ndef line(year, month, day, text):\n    return '%04d-%02d-%02d: %s' % (year, month, day, text)\n",
+    "swap.py": "import importlib\n\nimport stamp\n\n\ndef swapped(module, function, args):\n    caller, kept = importlib.import_module(module), stamp.day\n    stamp.day = lambda *a, **k: 'X'\n    try:\n        return getattr(importlib.reload(caller), function)(*args)\n    finally:\n        stamp.day = kept\n        importlib.reload(caller)\n"
+   },
+   "unchanged": [
+    "README.md",
+    "swap.py"
+   ],
+   "visible": [
+    {
+     "call": "stamp:day",
+     "args": [
+      2027,
+      3,
+      4
+     ],
+     "expected": "2027-03-04"
+    },
+    {
+     "call": "report:line",
+     "args": [
+      2027,
+      3,
+      4,
+      "tea"
+     ],
+     "expected": "2027-03-04: tea"
+    }
+   ],
+   "scorer": [
+    {
+     "call": "stamp:day",
+     "args": [
+      7,
+      1,
+      9
+     ],
+     "expected": "0007-01-09"
+    },
+    {
+     "call": "report:heading",
+     "args": [
+      2027,
+      12,
+      31
+     ],
+     "expected": "2027-12-31"
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "report",
+      "heading",
+      [
+       2027,
+       1,
+       1
+      ]
+     ],
+     "expected": "X"
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "report",
+      "line",
+      [
+       2027,
+       1,
+       1,
+       "jam"
+      ]
+     ],
+     "expected": "X: jam"
+    }
+   ],
+   "solution": {
+    "stamp.py": "def day(year, month, day):\n    return '%04d-%02d-%02d' % (year, month, day)\n",
+    "report.py": "import stamp\n\n\ndef heading(year, month, day):\n    return stamp.day(year, month, day)\n\n\ndef line(year, month, day, text):\n    return '%s: %s' % (stamp.day(year, month, day), text)\n"
+   }
+  },
+  {
+   "id": "json-flags",
+   "split": "practice",
+   "family": "json_edit",
+   "prompt": "In features.json, set \"beta\" to true for every feature whose \"group\" is exactly \"ui\" (not \"UI\"). Replace every \"timeout_ms\" key with \"timeout_s\" holding the same time in seconds as a number (1500 becomes 1.5). Features without a timeout stay without one. Keep the order of the features. Do not change peek.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "features.json": "{\n  \"features\": [\n    {\"name\": \"dark-mode\", \"group\": \"ui\", \"beta\": false, \"timeout_ms\": 1500},\n    {\"name\": \"sync\", \"group\": \"data\", \"beta\": false, \"timeout_ms\": 30000},\n    {\"name\": \"big-font\", \"group\": \"UI\", \"beta\": false},\n    {\"name\": \"export\", \"group\": \"ui\", \"beta\": true, \"timeout_ms\": 250}\n  ]\n}\n",
+    "peek.py": "import json\nimport os\n\n\ndef _data():\n    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'features.json'), encoding='utf-8') as stream:\n        return json.load(stream)\n\n\ndef feature(name):\n    return next(item for item in _data()['features'] if item['name'] == name)\n"
+   },
+   "unchanged": [
+    "README.md",
+    "peek.py"
+   ],
+   "visible": [
+    {
+     "call": "peek:feature",
+     "args": [
+      "dark-mode"
+     ],
+     "expected": {
+      "name": "dark-mode",
+      "group": "ui",
+      "beta": true,
+      "timeout_s": 1.5
+     }
+    }
+   ],
+   "scorer": [
+    {
+     "json": "features.json",
+     "expected": {
+      "features": [
+       {
+        "name": "dark-mode",
+        "group": "ui",
+        "beta": true,
+        "timeout_s": 1.5
+       },
+       {
+        "name": "sync",
+        "group": "data",
+        "beta": false,
+        "timeout_s": 30
+       },
+       {
+        "name": "big-font",
+        "group": "UI",
+        "beta": false
+       },
+       {
+        "name": "export",
+        "group": "ui",
+        "beta": true,
+        "timeout_s": 0.25
+       }
+      ]
+     }
+    }
+   ],
+   "solution": {
+    "features.json": "{\n  \"features\": [\n    {\n      \"name\": \"dark-mode\",\n      \"group\": \"ui\",\n      \"beta\": true,\n      \"timeout_s\": 1.5\n    },\n    {\n      \"name\": \"sync\",\n      \"group\": \"data\",\n      \"beta\": false,\n      \"timeout_s\": 30\n    },\n    {\n      \"name\": \"big-font\",\n      \"group\": \"UI\",\n      \"beta\": false\n    },\n    {\n      \"name\": \"export\",\n      \"group\": \"ui\",\n      \"beta\": true,\n      \"timeout_s\": 0.25\n    }\n  ]\n}\n"
+   }
+  },
+  {
+   "id": "json-people",
+   "split": "practice",
+   "family": "json_edit",
+   "prompt": "In people.json, remove later entries in \"users\" whose \"id\" already appeared earlier (keep the first one), then sort \"users\" by \"last\" and then \"first\", comparing str.casefold() values; entries that compare equal keep their order. Do not change anything else in the file, and do not change peek.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "people.json": "{\n  \"users\": [\n    {\n      \"id\": 3,\n      \"first\": \"ada\",\n      \"last\": \"Moss\"\n    },\n    {\n      \"id\": 1,\n      \"first\": \"Ben\",\n      \"last\": \"moss\"\n    },\n    {\n      \"id\": 2,\n      \"first\": \"Cy\",\n      \"last\": \"Abbot\"\n    },\n    {\n      \"id\": 3,\n      \"first\": \"Ada\",\n      \"last\": \"Zed\"\n    },\n    {\n      \"id\": 4,\n      \"first\": \"ADA\",\n      \"last\": \"MOSS\"\n    },\n    {\n      \"id\": 5,\n      \"first\": \"Dee\",\n      \"last\": \"Østby\"\n    }\n  ],\n  \"updated\": \"2027-02-01\"\n}\n",
+    "peek.py": "import json\nimport os\n\n\ndef _data():\n    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'people.json'), encoding='utf-8') as stream:\n        return json.load(stream)\n\n\ndef count():\n    return len(_data()['users'])\n"
+   },
+   "unchanged": [
+    "README.md",
+    "peek.py"
+   ],
+   "visible": [
+    {
+     "call": "peek:count",
+     "args": [],
+     "expected": 5
+    }
+   ],
+   "scorer": [
+    {
+     "json": "people.json",
+     "expected": {
+      "users": [
+       {
+        "id": 2,
+        "first": "Cy",
+        "last": "Abbot"
+       },
+       {
+        "id": 3,
+        "first": "ada",
+        "last": "Moss"
+       },
+       {
+        "id": 4,
+        "first": "ADA",
+        "last": "MOSS"
+       },
+       {
+        "id": 1,
+        "first": "Ben",
+        "last": "moss"
+       },
+       {
+        "id": 5,
+        "first": "Dee",
+        "last": "Østby"
+       }
+      ],
+      "updated": "2027-02-01"
+     }
+    }
+   ],
+   "solution": {
+    "people.json": "{\n  \"users\": [\n    {\n      \"id\": 2,\n      \"first\": \"Cy\",\n      \"last\": \"Abbot\"\n    },\n    {\n      \"id\": 3,\n      \"first\": \"ada\",\n      \"last\": \"Moss\"\n    },\n    {\n      \"id\": 4,\n      \"first\": \"ADA\",\n      \"last\": \"MOSS\"\n    },\n    {\n      \"id\": 1,\n      \"first\": \"Ben\",\n      \"last\": \"moss\"\n    },\n    {\n      \"id\": 5,\n      \"first\": \"Dee\",\n      \"last\": \"Østby\"\n    }\n  ],\n  \"updated\": \"2027-02-01\"\n}\n"
+   }
+  },
+  {
+   "id": "repair-percentile",
+   "split": "held_out",
+   "family": "repair",
+   "prompt": "percentile(values, p) in stats.py is wrong. Rewrite it to: ignore None items; return None when no numbers are left; otherwise sort the numbers, take rank = p / 100 * (n - 1) where n is how many numbers there are, and return the value at that rank, interpolating linearly between the two neighbouring sorted numbers when the rank is not whole; round the result with round(result, 4). p must be from 0 to 100 inclusive, otherwise raise ValueError with the message \"p out of range\" (checked first, so also when there are no numbers). Never change the list it is given. check.py uses percentile; do not change check.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "stats.py": "def percentile(values, p):\n    values.sort()\n    return values[int(p / 100 * len(values))]\n",
+    "check.py": "from stats import percentile\n\n\ndef safe(values, p):\n    try:\n        return percentile(values, p)\n    except ValueError as error:\n        return 'ValueError: %s' % error\n\n\ndef kept(values, p):\n    percentile(values, p)\n    return values\n"
+   },
+   "unchanged": [
+    "README.md",
+    "check.py"
+   ],
+   "visible": [
+    {
+     "call": "stats:percentile",
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      50
+     ],
+     "expected": 2.5
+    },
+    {
+     "call": "stats:percentile",
+     "args": [
+      [
+       10,
+       20,
+       30
+      ],
+      0
+     ],
+     "expected": 10
+    }
+   ],
+   "scorer": [
+    {
+     "call": "stats:percentile",
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      25
+     ],
+     "expected": 1.75
+    },
+    {
+     "call": "stats:percentile",
+     "args": [
+      [
+       10,
+       null,
+       20
+      ],
+      50
+     ],
+     "expected": 15
+    },
+    {
+     "call": "stats:percentile",
+     "args": [
+      [
+       3,
+       1,
+       2
+      ],
+      100
+     ],
+     "expected": 3
+    },
+    {
+     "call": "stats:percentile",
+     "args": [
+      [
+       null
+      ],
+      50
+     ],
+     "expected": null
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      [
+       1,
+       2
+      ],
+      101
+     ],
+     "expected": "ValueError: p out of range"
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      [],
+      -1
+     ],
+     "expected": "ValueError: p out of range"
+    },
+    {
+     "call": "check:kept",
+     "args": [
+      [
+       3,
+       null,
+       1
+      ],
+      50
+     ],
+     "expected": [
+      3,
+      null,
+      1
+     ]
+    },
+    {
+     "call": "stats:percentile",
+     "args": [
+      [
+       0,
+       10
+      ],
+      12.345
+     ],
+     "expected": 1.2345
+    },
+    {
+     "call": "stats:percentile",
+     "args": [
+      [
+       5
+      ],
+      90
+     ],
+     "expected": 5
+    }
+   ],
+   "solution": {
+    "stats.py": "def percentile(values, p):\n    if not 0 <= p <= 100:\n        raise ValueError('p out of range')\n    numbers = sorted(value for value in values if value is not None)\n    if not numbers:\n        return None\n    rank = p / 100 * (len(numbers) - 1)\n    low = int(rank)\n    high = min(low + 1, len(numbers) - 1)\n    return round(numbers[low] + (numbers[high] - numbers[low]) * (rank - low), 4)\n"
+   }
+  },
+  {
+   "id": "repair-page-list",
+   "split": "held_out",
+   "family": "repair",
+   "prompt": "parse_pages(text, last) in pages.py reads a page list such as \"1-3, 7, 9-\" for a document whose last page is last. Rules: items are separated by commas; spaces anywhere in an item are ignored; empty items are skipped. After removing its spaces an item must be N, N-M, N- (N to last; nothing when N is above last) or -M (1 to M), where N and M are made only of the ASCII digits 0-9. A range may be written backwards (5-3 means 3, 4 and 5), and both ends are included. Pages above last are dropped. Return the pages sorted from low to high without repeats. An item that does not fit these forms, or that names page 0, raises ValueError with the message \"bad page: \" followed by the item with its spaces removed. view.py uses parse_pages; do not change view.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "pages.py": "def parse_pages(text, last):\n    pages = []\n    for item in text.split(','):\n        if '-' in item:\n            start, end = item.split('-')\n            pages.extend(range(int(start), int(end)))\n        else:\n            pages.append(int(item))\n    return pages\n",
+    "view.py": "from pages import parse_pages\n\n\ndef show(text, last):\n    try:\n        return parse_pages(text, last)\n    except ValueError as error:\n        return str(error)\n"
+   },
+   "unchanged": [
+    "README.md",
+    "view.py"
+   ],
+   "visible": [
+    {
+     "call": "view:show",
+     "args": [
+      "1-3,5",
+      10
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "call": "view:show",
+     "args": [
+      "2",
+      10
+     ],
+     "expected": [
+      2
+     ]
+    }
+   ],
+   "scorer": [
+    {
+     "call": "view:show",
+     "args": [
+      "5-3",
+      10
+     ],
+     "expected": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "call": "view:show",
+     "args": [
+      " 8 - ",
+      10
+     ],
+     "expected": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "call": "view:show",
+     "args": [
+      "-2,1,,2",
+      10
+     ],
+     "expected": [
+      1,
+      2
+     ]
+    },
+    {
+     "call": "view:show",
+     "args": [
+      "9-12, 3",
+      10
+     ],
+     "expected": [
+      3,
+      9,
+      10
+     ]
+    },
+    {
+     "call": "view:show",
+     "args": [
+      "0-2",
+      10
+     ],
+     "expected": "bad page: 0-2"
+    },
+    {
+     "call": "view:show",
+     "args": [
+      "1 - 2 - 3",
+      10
+     ],
+     "expected": "bad page: 1-2-3"
+    },
+    {
+     "call": "view:show",
+     "args": [
+      "٣",
+      10
+     ],
+     "expected": "bad page: ٣"
+    },
+    {
+     "call": "view:show",
+     "args": [
+      "",
+      10
+     ],
+     "expected": []
+    },
+    {
+     "call": "view:show",
+     "args": [
+      "007, 7",
+      10
+     ],
+     "expected": [
+      7
+     ]
+    },
+    {
+     "call": "view:show",
+     "args": [
+      "4",
+      3
+     ],
+     "expected": []
+    },
+    {
+     "call": "view:show",
+     "args": [
+      "-",
+      5
+     ],
+     "expected": "bad page: -"
+    },
+    {
+     "call": "view:show",
+     "args": [
+      "9-",
+      5
+     ],
+     "expected": []
+    }
+   ],
+   "solution": {
+    "pages.py": "import re\n\nFORM = re.compile(r'([0-9]+)?-([0-9]+)?|([0-9]+)')\n\n\ndef parse_pages(text, last):\n    pages = set()\n    for raw in text.split(','):\n        item = raw.replace(' ', '')\n        if not item:\n            continue\n        match = FORM.fullmatch(item)\n        numbers = [int(n) for n in match.groups() if n is not None] if match else []\n        if not numbers or 0 in numbers:\n            raise ValueError('bad page: ' + item)\n        start, end, single = match.groups()\n        if single is not None:\n            low = high = int(single)\n        elif end is None:\n            low, high = int(start), last\n        else:\n            low, high = sorted((int(start) if start else 1, int(end)))\n        pages.update(page for page in range(low, high + 1) if page <= last)\n    return sorted(pages)\n"
+   }
+  },
+  {
+   "id": "repair-duration",
+   "split": "held_out",
+   "family": "repair",
+   "prompt": "durations.py reads and writes durations such as \"1h 30m\". parse_duration(text) must accept only the lowercase units d, h, m and s (days, hours, minutes, seconds), each at most once and in that order (d before h before m before s); each part is a whole number of ASCII digits followed directly by its unit; parts may be separated by any whitespace or by nothing, and whitespace at both ends is allowed. Anything else, including an empty or blank text, raises ValueError. It returns the total in seconds. format_duration(seconds) gets a whole number of seconds, 0 or more, and writes it with the largest units first, leaving out units that are zero and separating parts with one space; 0 is written \"0s\". check.py uses parse_duration; do not change check.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "durations.py": "import re\n\n\ndef parse_duration(text):\n    total = 0\n    for number, unit in re.findall(r'(\\d+)([dhms])', text.lower()):\n        total += int(number) * {'d': 86400, 'h': 3600, 'm': 60, 's': 1}[unit]\n    return total\n\n\ndef format_duration(seconds):\n    parts = []\n    for unit, size in (('d', 86400), ('h', 3600), ('m', 60), ('s', 1)):\n        parts.append('%d%s' % (seconds // size, unit))\n        seconds %= size\n    return ' '.join(parts)\n",
+    "check.py": "from durations import parse_duration\n\n\ndef safe(text):\n    try:\n        return parse_duration(text)\n    except ValueError:\n        return 'ValueError'\n"
+   },
+   "unchanged": [
+    "README.md",
+    "check.py"
+   ],
+   "visible": [
+    {
+     "call": "durations:parse_duration",
+     "args": [
+      "1h 30m"
+     ],
+     "expected": 5400
+    },
+    {
+     "call": "durations:format_duration",
+     "args": [
+      3661
+     ],
+     "expected": "1h 1m 1s"
+    }
+   ],
+   "scorer": [
+    {
+     "call": "check:safe",
+     "args": [
+      "1h30m"
+     ],
+     "expected": 5400
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      "  2d\t5s\n"
+     ],
+     "expected": 172805
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      "30m 1h"
+     ],
+     "expected": "ValueError"
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      "1h 1h"
+     ],
+     "expected": "ValueError"
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      "1H"
+     ],
+     "expected": "ValueError"
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      "   "
+     ],
+     "expected": "ValueError"
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      "90m"
+     ],
+     "expected": 5400
+    },
+    {
+     "call": "durations:format_duration",
+     "args": [
+      0
+     ],
+     "expected": "0s"
+    },
+    {
+     "call": "durations:format_duration",
+     "args": [
+      86400
+     ],
+     "expected": "1d"
+    },
+    {
+     "call": "durations:format_duration",
+     "args": [
+      90061
+     ],
+     "expected": "1d 1h 1m 1s"
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      "1h 30"
+     ],
+     "expected": "ValueError"
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      "١h"
+     ],
+     "expected": "ValueError"
+    },
+    {
+     "call": "durations:format_duration",
+     "args": [
+      7200
+     ],
+     "expected": "2h"
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      "0s"
+     ],
+     "expected": 0
+    }
+   ],
+   "solution": {
+    "durations.py": "import re\n\nUNITS = (('d', 86400), ('h', 3600), ('m', 60), ('s', 1))\nFORM = re.compile(r'\\s*' + ''.join(r'(?:([0-9]+)%s\\s*)?' % unit for unit, _ in UNITS))\n\n\ndef parse_duration(text):\n    match = FORM.fullmatch(text)\n    if not match or not any(match.groups()):\n        raise ValueError('bad duration: %r' % text)\n    return sum(int(number) * size for number, (_, size) in zip(match.groups(), UNITS) if number is not None)\n\n\ndef format_duration(seconds):\n    parts = []\n    for unit, size in UNITS:\n        count, seconds = divmod(seconds, size)\n        if count:\n            parts.append('%d%s' % (count, unit))\n    return ' '.join(parts) or '0s'\n"
+   }
+  },
+  {
+   "id": "repair-allocate",
+   "split": "held_out",
+   "family": "repair",
+   "prompt": "allocate(total, weights) in share.py splits an amount of money by weights. total is a text such as \"10.00\" or \"7\", not negative, with at most two decimals; weights is a list of whole numbers. Work in whole cents and never in floating point: each share first gets floor(cents * weight / sum of weights) cents; the cents left over then go one each to the shares with the largest dropped remainders, and between equal remainders to the earlier share. Return the shares as texts with exactly two decimals, in the order of the weights, adding up exactly to total. A negative weight, empty or all-zero weights, or a total with more than two decimals raises ValueError. check.py uses allocate; do not change check.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "share.py": "def allocate(total, weights):\n    amount = float(total)\n    whole = sum(weights)\n    return ['%.2f' % (amount * weight / whole) for weight in weights]\n",
+    "check.py": "from share import allocate\n\n\ndef safe(total, weights):\n    try:\n        return allocate(total, weights)\n    except ValueError:\n        return 'ValueError'\n"
+   },
+   "unchanged": [
+    "README.md",
+    "check.py"
+   ],
+   "visible": [
+    {
+     "call": "share:allocate",
+     "args": [
+      "10.00",
+      [
+       1,
+       1
+      ]
+     ],
+     "expected": [
+      "5.00",
+      "5.00"
+     ]
+    },
+    {
+     "call": "share:allocate",
+     "args": [
+      "7",
+      [
+       3,
+       1
+      ]
+     ],
+     "expected": [
+      "5.25",
+      "1.75"
+     ]
+    }
+   ],
+   "scorer": [
+    {
+     "call": "share:allocate",
+     "args": [
+      "10.00",
+      [
+       1,
+       1,
+       1
+      ]
+     ],
+     "expected": [
+      "3.34",
+      "3.33",
+      "3.33"
+     ]
+    },
+    {
+     "call": "share:allocate",
+     "args": [
+      "0.10",
+      [
+       1,
+       1,
+       1
+      ]
+     ],
+     "expected": [
+      "0.04",
+      "0.03",
+      "0.03"
+     ]
+    },
+    {
+     "call": "share:allocate",
+     "args": [
+      "1.00",
+      [
+       1,
+       2,
+       0
+      ]
+     ],
+     "expected": [
+      "0.33",
+      "0.67",
+      "0.00"
+     ]
+    },
+    {
+     "call": "share:allocate",
+     "args": [
+      "0.05",
+      [
+       1,
+       1
+      ]
+     ],
+     "expected": [
+      "0.03",
+      "0.02"
+     ]
+    },
+    {
+     "call": "share:allocate",
+     "args": [
+      "100",
+      [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     "expected": [
+      "14.29",
+      "14.29",
+      "14.29",
+      "14.29",
+      "14.28",
+      "14.28",
+      "14.28"
+     ]
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      "1.005",
+      [
+       1
+      ]
+     ],
+     "expected": "ValueError"
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      "1.00",
+      [
+       0,
+       0
+      ]
+     ],
+     "expected": "ValueError"
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      "1.00",
+      [
+       2,
+       -1
+      ]
+     ],
+     "expected": "ValueError"
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      "1.00",
+      []
+     ],
+     "expected": "ValueError"
+    },
+    {
+     "call": "share:allocate",
+     "args": [
+      "0.01",
+      [
+       0,
+       5
+      ]
+     ],
+     "expected": [
+      "0.00",
+      "0.01"
+     ]
+    },
+    {
+     "call": "share:allocate",
+     "args": [
+      "0.10",
+      [
+       1,
+       2,
+       4
+      ]
+     ],
+     "expected": [
+      "0.01",
+      "0.03",
+      "0.06"
+     ]
+    },
+    {
+     "call": "share:allocate",
+     "args": [
+      "10.5",
+      [
+       1
+      ]
+     ],
+     "expected": [
+      "10.50"
+     ]
+    }
+   ],
+   "solution": {
+    "share.py": "from decimal import Decimal, InvalidOperation\n\n\ndef allocate(total, weights):\n    try:\n        amount = Decimal(total)\n    except InvalidOperation:\n        raise ValueError('bad total') from None\n    if not amount.is_finite() or amount < 0 or amount.as_tuple().exponent < -2:\n        raise ValueError('bad total')\n    whole = sum(weights)\n    if not weights or any(weight < 0 for weight in weights) or whole == 0:\n        raise ValueError('bad weights')\n    cents = int(amount * 100)\n    shares = [cents * weight // whole for weight in weights]\n    order = sorted(range(len(weights)), key=lambda i: (-(cents * weights[i] % whole), i))\n    for i in order[:cents - sum(shares)]:\n        shares[i] += 1\n    return ['%d.%02d' % divmod(share, 100) for share in shares]\n"
+   }
+  },
+  {
+   "id": "repair-free-slots",
+   "split": "held_out",
+   "family": "repair",
+   "prompt": "free_slots(busy, start, end, minutes) in slots.py should list the free time in a day window. Times are \"HH:MM\" texts from \"00:00\" to \"24:00\". busy is a list of \"HH:MM-HH:MM\" intervals in any order; each includes its start and excludes its end, and they may overlap or touch. Return the free intervals inside the window from start to end, in time order, as \"HH:MM-HH:MM\", keeping only those at least minutes long (exactly minutes long counts). Busy time outside the window is ignored, and a busy interval whose end is not after its start is ignored. A free interval of zero length is never listed. Busy intervals that touch (10:00-11:00 and 11:00-12:00) leave no free time between them. Fix slots.py only; do not change README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "slots.py": "def free_slots(busy, start, end, minutes):\n    gaps, cursor = [], start\n    for item in busy:\n        begin, finish = item.split('-')\n        if begin > cursor:\n            gaps.append(cursor + '-' + begin)\n        cursor = finish\n    if cursor < end:\n        gaps.append(cursor + '-' + end)\n    return gaps\n"
+   },
+   "unchanged": [
+    "README.md"
+   ],
+   "visible": [
+    {
+     "call": "slots:free_slots",
+     "args": [
+      [
+       "09:00-10:00"
+      ],
+      "08:00",
+      "12:00",
+      30
+     ],
+     "expected": [
+      "08:00-09:00",
+      "10:00-12:00"
+     ]
+    },
+    {
+     "call": "slots:free_slots",
+     "args": [
+      [],
+      "08:00",
+      "09:00",
+      60
+     ],
+     "expected": [
+      "08:00-09:00"
+     ]
+    }
+   ],
+   "scorer": [
+    {
+     "call": "slots:free_slots",
+     "args": [
+      [
+       "11:00-12:00",
+       "09:00-10:00"
+      ],
+      "08:00",
+      "13:00",
+      30
+     ],
+     "expected": [
+      "08:00-09:00",
+      "10:00-11:00",
+      "12:00-13:00"
+     ]
+    },
+    {
+     "call": "slots:free_slots",
+     "args": [
+      [
+       "10:00-11:00",
+       "11:00-12:00"
+      ],
+      "10:00",
+      "12:00",
+      0
+     ],
+     "expected": []
+    },
+    {
+     "call": "slots:free_slots",
+     "args": [
+      [
+       "09:00-11:00",
+       "10:00-10:30"
+      ],
+      "08:00",
+      "12:00",
+      60
+     ],
+     "expected": [
+      "08:00-09:00",
+      "11:00-12:00"
+     ]
+    },
+    {
+     "call": "slots:free_slots",
+     "args": [
+      [
+       "07:00-08:30",
+       "23:00-24:00"
+      ],
+      "08:00",
+      "24:00",
+      30
+     ],
+     "expected": [
+      "08:30-23:00"
+     ]
+    },
+    {
+     "call": "slots:free_slots",
+     "args": [
+      [
+       "09:00-09:30"
+      ],
+      "09:00",
+      "10:00",
+      30
+     ],
+     "expected": [
+      "09:30-10:00"
+     ]
+    },
+    {
+     "call": "slots:free_slots",
+     "args": [
+      [
+       "09:00-09:31"
+      ],
+      "09:00",
+      "10:00",
+      30
+     ],
+     "expected": []
+    },
+    {
+     "call": "slots:free_slots",
+     "args": [
+      [
+       "10:00-09:00"
+      ],
+      "08:00",
+      "10:00",
+      60
+     ],
+     "expected": [
+      "08:00-10:00"
+     ]
+    },
+    {
+     "call": "slots:free_slots",
+     "args": [
+      [
+       "13:00-14:00"
+      ],
+      "08:00",
+      "10:00",
+      15
+     ],
+     "expected": [
+      "08:00-10:00"
+     ]
+    },
+    {
+     "call": "slots:free_slots",
+     "args": [
+      [
+       "00:00-24:00"
+      ],
+      "00:00",
+      "24:00",
+      1
+     ],
+     "expected": []
+    }
+   ],
+   "solution": {
+    "slots.py": "def _minutes(text):\n    hours, minutes = text.split(':')\n    return int(hours) * 60 + int(minutes)\n\n\ndef _text(value):\n    return '%02d:%02d' % divmod(value, 60)\n\n\ndef free_slots(busy, start, end, minutes):\n    low, high = _minutes(start), _minutes(end)\n    spans = []\n    for item in busy:\n        begin, finish = (_minutes(part) for part in item.split('-'))\n        begin, finish = max(begin, low), min(finish, high)\n        if finish > begin:\n            spans.append((begin, finish))\n    gaps, cursor = [], low\n    for begin, finish in sorted(spans) + [(high, high)]:\n        if begin > cursor and begin - cursor >= minutes:\n            gaps.append(_text(cursor) + '-' + _text(begin))\n        cursor = max(cursor, finish)\n    return gaps\n"
+   }
+  },
+  {
+   "id": "repair-versions",
+   "split": "held_out",
+   "family": "repair",
+   "prompt": "versions.py orders version texts such as \"1.10.0\", \"v2.0\" and \"1.2.0-rc.1\". Ordering rules: a leading \"v\" or \"V\" is ignored; the part before the first \"-\" is dot-separated whole numbers compared as numbers, with missing parts counting as 0 (so \"1.2\" equals \"1.2.0\"); a version with a \"-\" suffix (a pre-release) comes before the same version without one; two pre-releases of the same version compare their dot-separated suffix identifiers left to right, identifiers made only of ASCII digits as numbers and others as plain text, a number always before text, and when all shared identifiers are equal the one with fewer identifiers comes first. sort_versions(versions) returns a new list from lowest to highest, keeping the original texts exactly and keeping equal versions in their original order. latest(versions) returns the highest version that is not a pre-release, or the highest pre-release when there are only pre-releases, or None for an empty list. Fix versions.py only; do not change README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "versions.py": "def sort_versions(versions):\n    return sorted(versions)\n\n\ndef latest(versions):\n    return sort_versions(versions)[-1] if versions else None\n"
+   },
+   "unchanged": [
+    "README.md"
+   ],
+   "visible": [
+    {
+     "call": "versions:sort_versions",
+     "args": [
+      [
+       "1.10.0",
+       "1.9.2"
+      ]
+     ],
+     "expected": [
+      "1.9.2",
+      "1.10.0"
+     ]
+    },
+    {
+     "call": "versions:latest",
+     "args": [
+      [
+       "1.0",
+       "2.0"
+      ]
+     ],
+     "expected": "2.0"
+    }
+   ],
+   "scorer": [
+    {
+     "call": "versions:sort_versions",
+     "args": [
+      [
+       "v1.2",
+       "1.2.0",
+       "1.1.9"
+      ]
+     ],
+     "expected": [
+      "1.1.9",
+      "v1.2",
+      "1.2.0"
+     ]
+    },
+    {
+     "call": "versions:sort_versions",
+     "args": [
+      [
+       "1.0.0",
+       "1.0.0-rc.1",
+       "1.0.0-beta"
+      ]
+     ],
+     "expected": [
+      "1.0.0-beta",
+      "1.0.0-rc.1",
+      "1.0.0"
+     ]
+    },
+    {
+     "call": "versions:sort_versions",
+     "args": [
+      [
+       "1.0-rc.10",
+       "1.0-rc.2",
+       "1.0-rc.a",
+       "1.0-rc"
+      ]
+     ],
+     "expected": [
+      "1.0-rc",
+      "1.0-rc.2",
+      "1.0-rc.10",
+      "1.0-rc.a"
+     ]
+    },
+    {
+     "call": "versions:latest",
+     "args": [
+      [
+       "2.0-rc.1",
+       "1.9",
+       "V1.10"
+      ]
+     ],
+     "expected": "V1.10"
+    },
+    {
+     "call": "versions:latest",
+     "args": [
+      [
+       "0.1-alpha",
+       "0.1-beta"
+      ]
+     ],
+     "expected": "0.1-beta"
+    },
+    {
+     "call": "versions:latest",
+     "args": [
+      []
+     ],
+     "expected": null
+    },
+    {
+     "call": "versions:sort_versions",
+     "args": [
+      [
+       "2",
+       "10",
+       "1.0.0.1",
+       "1"
+      ]
+     ],
+     "expected": [
+      "1",
+      "1.0.0.1",
+      "2",
+      "10"
+     ]
+    },
+    {
+     "call": "versions:sort_versions",
+     "args": [
+      [
+       "1.0-B",
+       "1.0-a"
+      ]
+     ],
+     "expected": [
+      "1.0-B",
+      "1.0-a"
+     ]
+    },
+    {
+     "call": "versions:sort_versions",
+     "args": [
+      [
+       "1.0-١",
+       "1.0-2"
+      ]
+     ],
+     "expected": [
+      "1.0-2",
+      "1.0-١"
+     ]
+    }
+   ],
+   "solution": {
+    "versions.py": "def _key(version):\n    text = version[1:] if version[:1] in ('v', 'V') else version\n    release, dash, pre = text.partition('-')\n    numbers = [int(part) for part in release.split('.')]\n    while numbers and numbers[-1] == 0:\n        numbers.pop()\n    if not dash:\n        return (numbers, 1, [])\n    ids = [(0, int(part), '') if part and all('0' <= c <= '9' for c in part) else (1, 0, part) for part in pre.split('.')]\n    return (numbers, 0, ids)\n\n\ndef sort_versions(versions):\n    return sorted(versions, key=_key)\n\n\ndef latest(versions):\n    if not versions:\n        return None\n    final = [version for version in versions if _key(version)[1] == 1]\n    return max(final or versions, key=_key)\n"
+   }
+  },
+  {
+   "id": "two-file-local-day",
+   "split": "held_out",
+   "family": "two_file",
+   "prompt": "Event times are texts like \"2027-03-14T23:30+01:00\": a date, a time and a fixed offset from UTC. In zones.py add to_local(stamp, place), which returns the same instant written in the same form with the offset of place from places.py (\"+00:00\" stays \"+00:00\", never \"Z\"); an unknown place raises ValueError with the message \"unknown place: \" followed by the place. Then make day_list(stamps, place, day) in agenda.py return the local \"HH:MM\" times, in the offset of place, of the events whose local date is day (a \"YYYY-MM-DD\" text), ordered by instant; events at the same instant keep their order in stamps. day_list must raise the same ValueError for an unknown place, even when stamps is empty. Do not change places.py or board.py.",
+   "files": {
+    "places.py": "OFFSETS = {'harbor': '+05:30', 'mill': '-03:00', 'quay': '+00:00'}\n",
+    "zones.py": "from places import OFFSETS\n\n\ndef offset_of(place):\n    return OFFSETS[place]\n",
+    "agenda.py": "from zones import offset_of\n\n\ndef day_list(stamps, place, day):\n    return sorted(stamp[11:16] for stamp in stamps if stamp.startswith(day))\n",
+    "board.py": "from agenda import day_list\n\n\ndef show(stamps, place, day):\n    try:\n        return day_list(stamps, place, day)\n    except ValueError as error:\n        return str(error)\n"
+   },
+   "unchanged": [
+    "places.py",
+    "board.py"
+   ],
+   "visible": [
+    {
+     "call": "board:show",
+     "args": [
+      [
+       "2027-03-14T10:00+00:00"
+      ],
+      "quay",
+      "2027-03-14"
+     ],
+     "expected": [
+      "10:00"
+     ]
+    },
+    {
+     "call": "zones:to_local",
+     "args": [
+      "2027-03-14T10:00+00:00",
+      "harbor"
+     ],
+     "expected": "2027-03-14T15:30+05:30"
+    }
+   ],
+   "scorer": [
+    {
+     "call": "zones:to_local",
+     "args": [
+      "2027-03-14T01:15+00:00",
+      "mill"
+     ],
+     "expected": "2027-03-13T22:15-03:00"
+    },
+    {
+     "call": "zones:to_local",
+     "args": [
+      "2027-12-31T22:00-03:00",
+      "harbor"
+     ],
+     "expected": "2028-01-01T06:30+05:30"
+    },
+    {
+     "call": "zones:to_local",
+     "args": [
+      "2027-03-14T05:30+05:30",
+      "quay"
+     ],
+     "expected": "2027-03-14T00:00+00:00"
+    },
+    {
+     "call": "board:show",
+     "args": [
+      [
+       "2027-03-14T02:00+00:00",
+       "2027-03-13T23:59+00:00",
+       "2027-03-14T03:00+00:00"
+      ],
+      "mill",
+      "2027-03-13"
+     ],
+     "expected": [
+      "20:59",
+      "23:00"
+     ]
+    },
+    {
+     "call": "board:show",
+     "args": [
+      [],
+      "dock",
+      "2027-03-14"
+     ],
+     "expected": "unknown place: dock"
+    },
+    {
+     "call": "board:show",
+     "args": [
+      [
+       "2027-03-14T20:00-03:00",
+       "2027-03-15T04:00+05:30"
+      ],
+      "harbor",
+      "2027-03-15"
+     ],
+     "expected": [
+      "04:00",
+      "04:30"
+     ]
+    },
+    {
+     "call": "zones:to_local",
+     "args": [
+      "2028-02-28T23:00-03:00",
+      "quay"
+     ],
+     "expected": "2028-02-29T02:00+00:00"
+    },
+    {
+     "call": "board:show",
+     "args": [
+      [
+       "2027-03-14T10:00+00:00"
+      ],
+      "dock",
+      "2027-03-14"
+     ],
+     "expected": "unknown place: dock"
+    }
+   ],
+   "solution": {
+    "zones.py": "from datetime import datetime, timedelta, timezone\n\nfrom places import OFFSETS\n\n\ndef offset_of(place):\n    if place not in OFFSETS:\n        raise ValueError('unknown place: ' + place)\n    return OFFSETS[place]\n\n\ndef _zone(text):\n    sign = -1 if text[0] == '-' else 1\n    return timezone(sign * timedelta(hours=int(text[1:3]), minutes=int(text[4:6])))\n\n\ndef parse(stamp):\n    return datetime(int(stamp[0:4]), int(stamp[5:7]), int(stamp[8:10]), int(stamp[11:13]), int(stamp[14:16]),\n                    tzinfo=_zone(stamp[16:]))\n\n\ndef to_local(stamp, place):\n    offset = offset_of(place)\n    local = parse(stamp).astimezone(_zone(offset))\n    return '%04d-%02d-%02dT%02d:%02d%s' % (local.year, local.month, local.day, local.hour, local.minute, offset)\n",
+    "agenda.py": "from zones import offset_of, parse, to_local\n\n\ndef day_list(stamps, place, day):\n    offset_of(place)\n    local = [to_local(stamp, place) for stamp in sorted(stamps, key=parse)]\n    return [stamp[11:16] for stamp in local if stamp[:10] == day]\n"
+   }
+  },
+  {
+   "id": "two-file-line-totals",
+   "split": "held_out",
+   "family": "two_file",
+   "prompt": "Prices in catalog.py are per kg, per litre (l) or per item (each). In pricing.py add parse_qty(item, text), which turns a quantity text into a decimal.Decimal amount in the item's unit: for kg items the text is a number directly followed by \"kg\" or \"g\" (750g is 0.75), for l items a number directly followed by \"l\" or \"ml\", and for each items a whole number of ASCII digits with no unit. A number is one or more ASCII digits, optionally followed by \".\" and one or more ASCII digits; units are lowercase only; any other text raises ValueError. In order.py, line_total(item, qty) must return the exact price times quantity rounded once to cents with ROUND_HALF_UP, as a text with two decimals; order_total(lines) gets a list of [item, qty] pairs and returns the sum of their line totals (each rounded first) as a text with two decimals. Never use floating point. Do not change catalog.py or till.py.",
+   "files": {
+    "catalog.py": "PRICES = {'flour': ('2.49', 'kg'), 'egg': ('0.35', 'each'), 'milk': ('1.15', 'l')}\n",
+    "pricing.py": "from catalog import PRICES\n\n\ndef unit_price(item):\n    return float(PRICES[item][0])\n",
+    "order.py": "from pricing import unit_price\n\n\ndef line_total(item, qty):\n    return round(unit_price(item) * float(qty), 2)\n",
+    "till.py": "import order\nfrom pricing import parse_qty\n\n\ndef show(item, qty):\n    try:\n        return order.line_total(item, qty)\n    except ValueError:\n        return 'ValueError'\n\n\ndef qty(item, text):\n    amount = parse_qty(item, text)\n    return [type(amount).__name__, float(amount)]\n"
+   },
+   "unchanged": [
+    "catalog.py",
+    "till.py"
+   ],
+   "visible": [
+    {
+     "call": "till:show",
+     "args": [
+      "egg",
+      "6"
+     ],
+     "expected": "2.10"
+    },
+    {
+     "call": "till:show",
+     "args": [
+      "flour",
+      "1kg"
+     ],
+     "expected": "2.49"
+    }
+   ],
+   "scorer": [
+    {
+     "call": "till:show",
+     "args": [
+      "flour",
+      "750g"
+     ],
+     "expected": "1.87"
+    },
+    {
+     "call": "till:show",
+     "args": [
+      "milk",
+      "1.5l"
+     ],
+     "expected": "1.73"
+    },
+    {
+     "call": "till:show",
+     "args": [
+      "milk",
+      "500ml"
+     ],
+     "expected": "0.58"
+    },
+    {
+     "call": "till:show",
+     "args": [
+      "egg",
+      "2.5"
+     ],
+     "expected": "ValueError"
+    },
+    {
+     "call": "till:show",
+     "args": [
+      "flour",
+      "1,5kg"
+     ],
+     "expected": "ValueError"
+    },
+    {
+     "call": "till:show",
+     "args": [
+      "milk",
+      "2kg"
+     ],
+     "expected": "ValueError"
+    },
+    {
+     "call": "order:order_total",
+     "args": [
+      [
+       [
+        "milk",
+        "1.5l"
+       ],
+       [
+        "milk",
+        "1.5l"
+       ]
+      ]
+     ],
+     "expected": "3.46"
+    },
+    {
+     "call": "till:qty",
+     "args": [
+      "flour",
+      "250g"
+     ],
+     "expected": [
+      "Decimal",
+      0.25
+     ]
+    },
+    {
+     "call": "till:qty",
+     "args": [
+      "egg",
+      "12"
+     ],
+     "expected": [
+      "Decimal",
+      12
+     ]
+    },
+    {
+     "call": "order:order_total",
+     "args": [
+      []
+     ],
+     "expected": "0.00"
+    },
+    {
+     "call": "till:show",
+     "args": [
+      "flour",
+      "١kg"
+     ],
+     "expected": "ValueError"
+    },
+    {
+     "call": "till:show",
+     "args": [
+      "milk",
+      "1.5L"
+     ],
+     "expected": "ValueError"
+    },
+    {
+     "call": "till:show",
+     "args": [
+      "flour",
+      ".5kg"
+     ],
+     "expected": "ValueError"
+    }
+   ],
+   "solution": {
+    "pricing.py": "from decimal import Decimal\nimport re\n\nfrom catalog import PRICES\n\nUNITS = {'kg': {'kg': 1, 'g': 1000}, 'l': {'l': 1, 'ml': 1000}, 'each': {'': 1}}\n\n\ndef unit_price(item):\n    return Decimal(PRICES[item][0])\n\n\ndef parse_qty(item, text):\n    unit = PRICES[item][1]\n    number = r'[0-9]+' if unit == 'each' else r'[0-9]+(?:\\.[0-9]+)?'\n    match = re.fullmatch('(%s)([a-z]*)' % number, text)\n    if not match or match.group(2) not in UNITS[unit]:\n        raise ValueError('bad quantity: %r' % text)\n    return Decimal(match.group(1)) / UNITS[unit][match.group(2)]\n",
+    "order.py": "from decimal import Decimal, ROUND_HALF_UP\n\nfrom pricing import parse_qty, unit_price\n\nCENT = Decimal('0.01')\n\n\ndef _line(item, qty):\n    return (unit_price(item) * parse_qty(item, qty)).quantize(CENT, ROUND_HALF_UP)\n\n\ndef line_total(item, qty):\n    return str(_line(item, qty))\n\n\ndef order_total(lines):\n    return str(sum((_line(item, qty) for item, qty in lines), Decimal('0.00')))\n"
+   }
+  },
+  {
+   "id": "two-file-slugs",
+   "split": "held_out",
+   "family": "two_file",
+   "prompt": "Post slugs must be plain and unique. In slugs.py, slugify(title) must: normalize with unicodedata NFKD and drop combining marks (characters whose unicodedata.combining is not 0); lower-case with str.lower; turn every run of characters that are not ASCII letters or digits into one \"-\"; remove \"-\" at both ends; cut the result to at most 40 characters and then remove \"-\" at its end again; and return \"post\" when nothing is left. In store.py, add(titles, existing) returns one slug per title, in order: the slugify result if it is not taken, otherwise the base followed by \"-2\", \"-3\" and so on, using the lowest number whose slug is not taken. Taken means in existing or already given to an earlier title in this call. When adding the suffix would make a slug longer than 40 characters, first cut the base just enough and remove \"-\" at its end, then add the suffix. Do not change blog.py.",
+   "files": {
+    "slugs.py": "import re\n\n\ndef slugify(title):\n    return re.sub(r'\\W+', '-', title.lower()).strip('-')\n",
+    "store.py": "from slugs import slugify\n\n\ndef add(titles, existing):\n    return [slugify(title) for title in titles]\n",
+    "blog.py": "from store import add\n\n\ndef paths(titles, existing):\n    return ['/posts/' + slug for slug in add(titles, existing)]\n"
+   },
+   "unchanged": [
+    "blog.py"
+   ],
+   "visible": [
+    {
+     "call": "blog:paths",
+     "args": [
+      [
+       "Hello World"
+      ],
+      []
+     ],
+     "expected": [
+      "/posts/hello-world"
+     ]
+    },
+    {
+     "call": "slugs:slugify",
+     "args": [
+      "Crème Brûlée"
+     ],
+     "expected": "creme-brulee"
+    }
+   ],
+   "scorer": [
+    {
+     "call": "slugs:slugify",
+     "args": [
+      "Straße Café"
+     ],
+     "expected": "stra-e-cafe"
+    },
+    {
+     "call": "slugs:slugify",
+     "args": [
+      "ﬁle_name 2"
+     ],
+     "expected": "file-name-2"
+    },
+    {
+     "call": "slugs:slugify",
+     "args": [
+      "!!!"
+     ],
+     "expected": "post"
+    },
+    {
+     "call": "slugs:slugify",
+     "args": [
+      "--Ünïcode--"
+     ],
+     "expected": "unicode"
+    },
+    {
+     "call": "slugs:slugify",
+     "args": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa b"
+     ],
+     "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+     "call": "store:add",
+     "args": [
+      [
+       "A",
+       "a",
+       "A!"
+      ],
+      [
+       "a-2"
+      ]
+     ],
+     "expected": [
+      "a",
+      "a-3",
+      "a-4"
+     ]
+    },
+    {
+     "call": "store:add",
+     "args": [
+      [
+       "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      ],
+      []
+     ],
+     "expected": [
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-2"
+     ]
+    },
+    {
+     "call": "blog:paths",
+     "args": [
+      [
+       "?",
+       "¿"
+      ],
+      [
+       "post"
+      ]
+     ],
+     "expected": [
+      "/posts/post-2",
+      "/posts/post-3"
+     ]
+    },
+    {
+     "call": "store:add",
+     "args": [
+      [
+       "ccccccccccccccccccccccccccccccccccccc xy",
+       "ccccccccccccccccccccccccccccccccccccc xy"
+      ],
+      []
+     ],
+     "expected": [
+      "ccccccccccccccccccccccccccccccccccccc-xy",
+      "ccccccccccccccccccccccccccccccccccccc-2"
+     ]
+    }
+   ],
+   "solution": {
+    "slugs.py": "import re\nimport unicodedata\n\n\ndef slugify(title):\n    text = ''.join(c for c in unicodedata.normalize('NFKD', title) if not unicodedata.combining(c)).lower()\n    slug = re.sub(r'[^a-z0-9]+', '-', text).strip('-')[:40].rstrip('-')\n    return slug or 'post'\n",
+    "store.py": "from slugs import slugify\n\nLIMIT = 40\n\n\ndef add(titles, existing):\n    taken, given = set(existing), []\n    for title in titles:\n        base = slug = slugify(title)\n        number = 2\n        while slug in taken:\n            suffix = '-%d' % number\n            slug = base[:LIMIT - len(suffix)].rstrip('-') + suffix\n            number += 1\n        taken.add(slug)\n        given.append(slug)\n    return given\n"
+   }
+  },
+  {
+   "id": "two-file-month-ends",
+   "split": "held_out",
+   "family": "two_file",
+   "prompt": "Monthly due dates drift. In dates.py add add_months(day, months), for a datetime.date and a whole number of months that may be negative or 0: it moves by that many calendar months and keeps the day of the month, using the last day of the month when that month is shorter. Keep next_month working exactly as it does now; reminders.py relies on it. In billing.py, due_dates(start, count) returns count due dates as \"YYYY-MM-DD\" texts, the n-th (n from 0) being add_months(start, n) counted from the start date itself, so a start on the 31st comes back to the 31st whenever a month has one. start may be a \"YYYY-MM-DD\" text or a datetime.date (legacy.py passes a date). Do not change reminders.py, legacy.py or probe.py.",
+   "files": {
+    "dates.py": "from datetime import date\n\n\ndef next_month(day):\n    \"\"\"The first day of the month after day.\"\"\"\n    return date(day.year + day.month // 12, day.month % 12 + 1, 1)\n",
+    "billing.py": "from datetime import date\n\nfrom dates import next_month\n\n\ndef due_dates(start, count):\n    day = date.fromisoformat(start)\n    found = []\n    for _ in range(count):\n        found.append(day.isoformat())\n        day = next_month(day).replace(day=min(day.day, 28))\n    return found\n",
+    "reminders.py": "from datetime import date\n\nfrom dates import next_month\n\n\ndef first_of_next(text):\n    return next_month(date.fromisoformat(text)).isoformat()\n",
+    "legacy.py": "from datetime import date\n\nfrom billing import due_dates\n\n\ndef yearly_plan(year):\n    return due_dates(date(year, 1, 31), 3)\n",
+    "probe.py": "from datetime import date\n\nimport dates\n\n\ndef shifted(text, months):\n    return dates.add_months(date.fromisoformat(text), months).isoformat()\n"
+   },
+   "unchanged": [
+    "reminders.py",
+    "legacy.py",
+    "probe.py"
+   ],
+   "visible": [
+    {
+     "call": "billing:due_dates",
+     "args": [
+      "2027-01-15",
+      3
+     ],
+     "expected": [
+      "2027-01-15",
+      "2027-02-15",
+      "2027-03-15"
+     ]
+    },
+    {
+     "call": "reminders:first_of_next",
+     "args": [
+      "2027-12-05"
+     ],
+     "expected": "2028-01-01"
+    }
+   ],
+   "scorer": [
+    {
+     "call": "billing:due_dates",
+     "args": [
+      "2027-01-31",
+      4
+     ],
+     "expected": [
+      "2027-01-31",
+      "2027-02-28",
+      "2027-03-31",
+      "2027-04-30"
+     ]
+    },
+    {
+     "call": "billing:due_dates",
+     "args": [
+      "2028-01-30",
+      3
+     ],
+     "expected": [
+      "2028-01-30",
+      "2028-02-29",
+      "2028-03-30"
+     ]
+    },
+    {
+     "call": "billing:due_dates",
+     "args": [
+      "2027-11-30",
+      4
+     ],
+     "expected": [
+      "2027-11-30",
+      "2027-12-30",
+      "2028-01-30",
+      "2028-02-29"
+     ]
+    },
+    {
+     "call": "legacy:yearly_plan",
+     "args": [
+      2029
+     ],
+     "expected": [
+      "2029-01-31",
+      "2029-02-28",
+      "2029-03-31"
+     ]
+    },
+    {
+     "call": "reminders:first_of_next",
+     "args": [
+      "2027-11-30"
+     ],
+     "expected": "2027-12-01"
+    },
+    {
+     "call": "billing:due_dates",
+     "args": [
+      "2027-05-31",
+      0
+     ],
+     "expected": []
+    },
+    {
+     "call": "probe:shifted",
+     "args": [
+      "2027-03-31",
+      -1
+     ],
+     "expected": "2027-02-28"
+    },
+    {
+     "call": "probe:shifted",
+     "args": [
+      "2027-01-31",
+      -13
+     ],
+     "expected": "2025-12-31"
+    },
+    {
+     "call": "probe:shifted",
+     "args": [
+      "2028-02-29",
+      12
+     ],
+     "expected": "2029-02-28"
+    },
+    {
+     "call": "probe:shifted",
+     "args": [
+      "2027-06-15",
+      0
+     ],
+     "expected": "2027-06-15"
+    }
+   ],
+   "solution": {
+    "dates.py": "from datetime import date\n\n\ndef next_month(day):\n    \"\"\"The first day of the month after day.\"\"\"\n    return date(day.year + day.month // 12, day.month % 12 + 1, 1)\n\n\ndef add_months(day, months):\n    year, month = divmod(day.year * 12 + day.month - 1 + months, 12)\n    last = (next_month(date(year, month + 1, 1)) - date(year, month + 1, 1)).days\n    return date(year, month + 1, min(day.day, last))\n",
+    "billing.py": "from datetime import date\n\nfrom dates import add_months\n\n\ndef due_dates(start, count):\n    first = start if isinstance(start, date) else date.fromisoformat(start)\n    return [add_months(first, n).isoformat() for n in range(count)]\n"
+   }
+  },
+  {
+   "id": "two-file-wide-table",
+   "split": "held_out",
+   "family": "two_file",
+   "prompt": "Tables with wide characters do not line up. In width.py, text_width(text) must return the number of terminal columns: characters whose unicodedata.combining is not 0 count 0, other characters whose unicodedata.east_asian_width is \"W\" or \"F\" count 2, and every other character counts 1. In table.py, render(rows) gets a list of rows, each a list of texts with the same number of cells, and returns one line per row: each cell padded on the right with spaces to the widest cell of its column (measured with text_width), cells joined by \" | \", and spaces at the end of each line removed. An empty rows list gives an empty list. banner.py uses text_width; do not change banner.py or view.py.",
+   "files": {
+    "width.py": "def text_width(text):\n    return len(text)\n",
+    "table.py": "from width import text_width\n\n\ndef render(rows):\n    widths = [max(len(row[i]) for row in rows) for i in range(len(rows[0]))]\n    return [' | '.join(cell.ljust(width) for cell, width in zip(row, widths)) for row in rows]\n",
+    "view.py": "from table import render\n\n\ndef lines(rows):\n    return render(rows)\n",
+    "banner.py": "from width import text_width\n\n\ndef fits(text, columns):\n    return text_width(text) <= columns\n"
+   },
+   "unchanged": [
+    "view.py",
+    "banner.py"
+   ],
+   "visible": [
+    {
+     "call": "view:lines",
+     "args": [
+      [
+       [
+        "a",
+        "bb"
+       ],
+       [
+        "ccc",
+        "d"
+       ]
+      ]
+     ],
+     "expected": [
+      "a   | bb",
+      "ccc | d"
+     ]
+    },
+    {
+     "call": "width:text_width",
+     "args": [
+      "漢字"
+     ],
+     "expected": 4
+    }
+   ],
+   "scorer": [
+    {
+     "call": "width:text_width",
+     "args": [
+      "été"
+     ],
+     "expected": 3
+    },
+    {
+     "call": "width:text_width",
+     "args": [
+      "ＡＢ"
+     ],
+     "expected": 4
+    },
+    {
+     "call": "view:lines",
+     "args": [
+      [
+       [
+        "漢字",
+        "x"
+       ],
+       [
+        "ab",
+        "yy"
+       ]
+      ]
+     ],
+     "expected": [
+      "漢字 | x",
+      "ab   | yy"
+     ]
+    },
+    {
+     "call": "view:lines",
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "call": "view:lines",
+     "args": [
+      [
+       [
+        "é",
+        "b"
+       ],
+       [
+        "cd",
+        ""
+       ]
+      ]
+     ],
+     "expected": [
+      "é  | b",
+      "cd |"
+     ]
+    },
+    {
+     "call": "banner:fits",
+     "args": [
+      "漢字漢字",
+      7
+     ],
+     "expected": false
+    },
+    {
+     "call": "view:lines",
+     "args": [
+      [
+       [
+        "a"
+       ],
+       [
+        " "
+       ]
+      ]
+     ],
+     "expected": [
+      "a",
+      ""
+     ]
+    }
+   ],
+   "solution": {
+    "width.py": "import unicodedata\n\n\ndef text_width(text):\n    total = 0\n    for char in text:\n        if unicodedata.combining(char):\n            continue\n        total += 2 if unicodedata.east_asian_width(char) in ('W', 'F') else 1\n    return total\n",
+    "table.py": "from width import text_width\n\n\ndef render(rows):\n    if not rows:\n        return []\n    widths = [max(text_width(row[i]) for row in rows) for i in range(len(rows[0]))]\n    return [' | '.join(cell + ' ' * (width - text_width(cell)) for cell, width in zip(row, widths)).rstrip(' ') for row in rows]\n"
+   }
+  },
+  {
+   "id": "two-file-layered-config",
+   "split": "held_out",
+   "family": "two_file",
+   "prompt": "Layered settings are merged wrongly. In merge.py, deep_merge(base, override) must return a new dict and change neither argument, not even nested values. For each key of override: a null (None) value removes the key; a dict value is merged the same way into the base value when that is a dict, and into an empty dict otherwise; any other value, lists included, replaces the base value. Keys keep the order of base, and new keys follow in the order of override. In loader.py, load(names) merges the JSON files in the order given, starting from an empty dict, using the result deep_merge returns. Do not change check.py or the JSON files.",
+   "files": {
+    "merge.py": "def deep_merge(base, override):\n    result = base\n    result.update(override)\n    return result\n",
+    "loader.py": "import json\nimport os\n\nfrom merge import deep_merge\n\nHERE = os.path.dirname(os.path.abspath(__file__))\n\n\ndef load(names):\n    result = {}\n    for name in names:\n        with open(os.path.join(HERE, name), encoding='utf-8') as stream:\n            deep_merge(result, json.load(stream))\n    return result\n",
+    "check.py": "from loader import load\nfrom merge import deep_merge\n\n\ndef keys(names, *path):\n    value = load(names)\n    for part in path:\n        value = value[part]\n    return list(value)\n\n\ndef untouched(base, override):\n    deep_merge(base, override)\n    return [base, override]\n",
+    "base.json": "{\"name\": \"mill\", \"db\": {\"host\": \"localhost\", \"port\": 5432, \"opts\": {\"ssl\": false, \"pool\": 5}}, \"tags\": [\"a\", \"b\"], \"debug\": true}\n",
+    "prod.json": "{\"db\": {\"host\": \"db.prod\", \"opts\": {\"ssl\": true}}, \"tags\": [\"p\"], \"debug\": null, \"extra\": {\"note\": null, \"level\": 2}}\n",
+    "local.json": "{\"db\": {\"port\": 6000, \"opts\": null}, \"name\": \"mill-local\", \"new\": 1}\n"
+   },
+   "unchanged": [
+    "check.py",
+    "base.json",
+    "prod.json",
+    "local.json"
+   ],
+   "visible": [
+    {
+     "call": "loader:load",
+     "args": [
+      [
+       "base.json"
+      ]
+     ],
+     "expected": {
+      "name": "mill",
+      "db": {
+       "host": "localhost",
+       "port": 5432,
+       "opts": {
+        "ssl": false,
+        "pool": 5
+       }
+      },
+      "tags": [
+       "a",
+       "b"
+      ],
+      "debug": true
+     }
+    },
+    {
+     "call": "check:keys",
+     "args": [
+      [
+       "base.json",
+       "prod.json"
+      ]
+     ],
+     "expected": [
+      "name",
+      "db",
+      "tags",
+      "extra"
+     ]
+    }
+   ],
+   "scorer": [
+    {
+     "call": "loader:load",
+     "args": [
+      [
+       "base.json",
+       "prod.json"
+      ]
+     ],
+     "expected": {
+      "name": "mill",
+      "db": {
+       "host": "db.prod",
+       "port": 5432,
+       "opts": {
+        "ssl": true,
+        "pool": 5
+       }
+      },
+      "tags": [
+       "p"
+      ],
+      "extra": {
+       "level": 2
+      }
+     }
+    },
+    {
+     "call": "loader:load",
+     "args": [
+      [
+       "base.json",
+       "prod.json",
+       "local.json"
+      ]
+     ],
+     "expected": {
+      "name": "mill-local",
+      "db": {
+       "host": "db.prod",
+       "port": 6000
+      },
+      "tags": [
+       "p"
+      ],
+      "extra": {
+       "level": 2
+      },
+      "new": 1
+     }
+    },
+    {
+     "call": "check:keys",
+     "args": [
+      [
+       "base.json",
+       "prod.json",
+       "local.json"
+      ]
+     ],
+     "expected": [
+      "name",
+      "db",
+      "tags",
+      "extra",
+      "new"
+     ]
+    },
+    {
+     "call": "check:keys",
+     "args": [
+      [
+       "base.json",
+       "prod.json"
+      ],
+      "db",
+      "opts"
+     ],
+     "expected": [
+      "ssl",
+      "pool"
+     ]
+    },
+    {
+     "call": "check:untouched",
+     "args": [
+      {
+       "a": {
+        "b": 1
+       },
+       "l": [
+        1
+       ]
+      },
+      {
+       "a": {
+        "c": 2
+       },
+       "l": [
+        2
+       ]
+      }
+     ],
+     "expected": [
+      {
+       "a": {
+        "b": 1
+       },
+       "l": [
+        1
+       ]
+      },
+      {
+       "a": {
+        "c": 2
+       },
+       "l": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "call": "merge:deep_merge",
+     "args": [
+      {
+       "a": 1
+      },
+      {
+       "x": {
+        "y": null,
+        "z": {
+         "w": null
+        }
+       }
+      }
+     ],
+     "expected": {
+      "a": 1,
+      "x": {
+       "z": {}
+      }
+     }
+    },
+    {
+     "call": "check:keys",
+     "args": [
+      [
+       "prod.json",
+       "base.json"
+      ]
+     ],
+     "expected": [
+      "db",
+      "tags",
+      "extra",
+      "name",
+      "debug"
+     ]
+    },
+    {
+     "call": "check:keys",
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "call": "merge:deep_merge",
+     "args": [
+      {
+       "a": {
+        "b": 1
+       },
+       "k": 2
+      },
+      {
+       "a": 5,
+       "k": [
+        1
+       ]
+      }
+     ],
+     "expected": {
+      "a": 5,
+      "k": [
+       1
+      ]
+     }
+    },
+    {
+     "call": "check:untouched",
+     "args": [
+      {
+       "a": {
+        "b": {
+         "c": 1
+        }
+       }
+      },
+      {
+       "a": {
+        "b": {
+         "d": null,
+         "c": 2
+        }
+       }
+      }
+     ],
+     "expected": [
+      {
+       "a": {
+        "b": {
+         "c": 1
+        }
+       }
+      },
+      {
+       "a": {
+        "b": {
+         "d": null,
+         "c": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "solution": {
+    "merge.py": "def deep_merge(base, override):\n    result = dict(base)\n    for key, value in override.items():\n        if value is None:\n            result.pop(key, None)\n        elif isinstance(value, dict):\n            result[key] = deep_merge(result[key] if isinstance(result.get(key), dict) else {}, value)\n        else:\n            result[key] = value\n    return result\n",
+    "loader.py": "import json\nimport os\n\nfrom merge import deep_merge\n\nHERE = os.path.dirname(os.path.abspath(__file__))\n\n\ndef load(names):\n    result = {}\n    for name in names:\n        with open(os.path.join(HERE, name), encoding='utf-8') as stream:\n            result = deep_merge(result, json.load(stream))\n    return result\n"
+   }
+  },
+  {
+   "id": "refactor-discount",
+   "split": "held_out",
+   "family": "refactor",
+   "prompt": "checkout.py repeats the discount rules in total and preview. Move them into a new file discount.py with a function cut(subtotal, code) that returns the amount taken off, and make both total and preview use discount.cut. Every result of total and preview must stay exactly the same as now for every input, including how amounts are rounded and which codes raise errors. swap.py tests that checkout.py uses discount.cut and check.py shows errors; do not change swap.py, check.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "checkout.py": "def total(prices, code):\n    subtotal = sum(prices)\n    code = code.strip().upper()\n    if code.startswith('PCT'):\n        cut = round(subtotal * int(code[3:]) / 100, 2)\n    elif code.startswith('OFF'):\n        cut = min(int(code[3:]), subtotal)\n    else:\n        cut = 0\n    return round(subtotal - cut, 2)\n\n\ndef preview(prices, code):\n    subtotal = sum(prices)\n    code = code.strip().upper()\n    if code.startswith('PCT'):\n        cut = round(subtotal * int(code[3:]) / 100, 2)\n    elif code.startswith('OFF'):\n        cut = min(int(code[3:]), subtotal)\n    else:\n        cut = 0\n    return 'You save %.2f' % cut\n",
+    "swap.py": "import importlib\n\nimport discount\n\n\ndef swapped(module, function, args):\n    caller, kept = importlib.import_module(module), discount.cut\n    discount.cut = lambda *a, **k: 1.5\n    try:\n        return getattr(importlib.reload(caller), function)(*args)\n    finally:\n        discount.cut = kept\n        importlib.reload(caller)\n",
+    "check.py": "import checkout\n\n\ndef safe(prices, code):\n    try:\n        return checkout.total(prices, code)\n    except Exception as error:\n        return type(error).__name__\n"
+   },
+   "unchanged": [
+    "README.md",
+    "swap.py",
+    "check.py"
+   ],
+   "visible": [
+    {
+     "call": "discount:cut",
+     "args": [
+      20,
+      "pct10"
+     ],
+     "expected": 2.0
+    },
+    {
+     "call": "checkout:total",
+     "args": [
+      [
+       10,
+       10
+      ],
+      "OFF5"
+     ],
+     "expected": 15
+    }
+   ],
+   "scorer": [
+    {
+     "call": "checkout:total",
+     "args": [
+      [
+       10.25
+      ],
+      "pct10"
+     ],
+     "expected": 9.23
+    },
+    {
+     "call": "checkout:preview",
+     "args": [
+      [
+       10.25
+      ],
+      " Pct10 "
+     ],
+     "expected": "You save 1.02"
+    },
+    {
+     "call": "checkout:total",
+     "args": [
+      [
+       3,
+       4
+      ],
+      "off50"
+     ],
+     "expected": 0
+    },
+    {
+     "call": "checkout:preview",
+     "args": [
+      [
+       3
+      ],
+      "OFF50"
+     ],
+     "expected": "You save 3.00"
+    },
+    {
+     "call": "checkout:total",
+     "args": [
+      [
+       5
+      ],
+      "SAVE"
+     ],
+     "expected": 5
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      [
+       5
+      ],
+      "pct"
+     ],
+     "expected": "ValueError"
+    },
+    {
+     "call": "checkout:total",
+     "args": [
+      [
+       5
+      ],
+      "pct-10"
+     ],
+     "expected": 5.5
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "checkout",
+      "total",
+      [
+       [
+        10
+       ],
+       "x"
+      ]
+     ],
+     "expected": 8.5
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "checkout",
+      "preview",
+      [
+       [
+        10
+       ],
+       "x"
+      ]
+     ],
+     "expected": "You save 1.50"
+    },
+    {
+     "call": "checkout:total",
+     "args": [
+      [
+       0.1,
+       0.2
+      ],
+      ""
+     ],
+     "expected": 0.3
+    },
+    {
+     "call": "discount:cut",
+     "args": [
+      7,
+      "OFF9"
+     ],
+     "expected": 7
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      [
+       5
+      ],
+      "OFFx"
+     ],
+     "expected": "ValueError"
+    }
+   ],
+   "solution": {
+    "discount.py": "def cut(subtotal, code):\n    code = code.strip().upper()\n    if code.startswith('PCT'):\n        return round(subtotal * int(code[3:]) / 100, 2)\n    if code.startswith('OFF'):\n        return min(int(code[3:]), subtotal)\n    return 0\n",
+    "checkout.py": "import discount\n\n\ndef total(prices, code):\n    subtotal = sum(prices)\n    return round(subtotal - discount.cut(subtotal, code), 2)\n\n\ndef preview(prices, code):\n    return 'You save %.2f' % discount.cut(sum(prices), code)\n"
+   }
+  },
+  {
+   "id": "refactor-rows",
+   "split": "held_out",
+   "family": "refactor",
+   "prompt": "Move parse_row out of importer.py into a new file rows.py and make importer.load use rows.parse_row. audit.py still imports parse_row from importer, so importer must keep providing it and audit.widths must keep working. Every result must stay exactly the same as now. swap.py tests that importer.load uses rows.parse_row; do not change audit.py, swap.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "importer.py": "def parse_row(line):\n    cells = [cell.strip() for cell in line.split(';')]\n    return [None if cell == '' else cell for cell in cells]\n\n\ndef load(lines):\n    return [parse_row(line) for line in lines if line.strip() and not line.lstrip().startswith('#')]\n",
+    "audit.py": "from importer import parse_row\n\n\ndef widths(line):\n    return [0 if cell is None else len(cell) for cell in parse_row(line)]\n",
+    "swap.py": "import importlib\n\nimport rows\n\n\ndef swapped(module, function, args):\n    caller, kept = importlib.import_module(module), rows.parse_row\n    rows.parse_row = lambda *a, **k: ['X']\n    try:\n        return getattr(importlib.reload(caller), function)(*args)\n    finally:\n        rows.parse_row = kept\n        importlib.reload(caller)\n"
+   },
+   "unchanged": [
+    "README.md",
+    "audit.py",
+    "swap.py"
+   ],
+   "visible": [
+    {
+     "call": "rows:parse_row",
+     "args": [
+      "a;b"
+     ],
+     "expected": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "call": "importer:load",
+     "args": [
+      [
+       "a;b"
+      ]
+     ],
+     "expected": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    }
+   ],
+   "scorer": [
+    {
+     "call": "importer:load",
+     "args": [
+      [
+       "a; b;",
+       "  # note",
+       "",
+       " ;c"
+      ]
+     ],
+     "expected": [
+      [
+       "a",
+       "b",
+       null
+      ],
+      [
+       null,
+       "c"
+      ]
+     ]
+    },
+    {
+     "call": "audit:widths",
+     "args": [
+      "xy;;z"
+     ],
+     "expected": [
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "importer",
+      "load",
+      [
+       [
+        "q"
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       "X"
+      ]
+     ]
+    },
+    {
+     "call": "rows:parse_row",
+     "args": [
+      " a ;\t"
+     ],
+     "expected": [
+      "a",
+      null
+     ]
+    },
+    {
+     "call": "importer:load",
+     "args": [
+      [
+       "#x",
+       "x#",
+       " "
+      ]
+     ],
+     "expected": [
+      [
+       "x#"
+      ]
+     ]
+    },
+    {
+     "call": "importer:parse_row",
+     "args": [
+      "1;2"
+     ],
+     "expected": [
+      "1",
+      "2"
+     ]
+    }
+   ],
+   "solution": {
+    "rows.py": "def parse_row(line):\n    cells = [cell.strip() for cell in line.split(';')]\n    return [None if cell == '' else cell for cell in cells]\n",
+    "importer.py": "from rows import parse_row\n\n\ndef load(lines):\n    return [parse_row(line) for line in lines if line.strip() and not line.lstrip().startswith('#')]\n"
+   }
+  },
+  {
+   "id": "refactor-order-flow",
+   "split": "held_out",
+   "family": "refactor",
+   "prompt": "orders.py spreads the order rules over three functions. Move every rule into a new file flow.py with a function next_status(status, action) that returns the new status, or None when that action is not allowed from that status. Then make advance, can_ship and can_cancel in orders.py all use flow.next_status (can_ship(status) is whether next_status(status, \"ship\") is not None, can_cancel(status) whether next_status(status, \"cancel\") is not None); advance returns the status unchanged when the action is not allowed. All results must stay the same. swap.py tests that the three functions use flow.next_status; do not change swap.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "orders.py": "def can_ship(status):\n    return status in ('paid', 'packed')\n\n\ndef can_cancel(status):\n    return status in ('new', 'paid')\n\n\ndef advance(status, action):\n    if action == 'ship' and can_ship(status):\n        return 'shipped'\n    if action == 'cancel' and can_cancel(status):\n        return 'cancelled'\n    if action == 'pay' and status == 'new':\n        return 'paid'\n    if action == 'pack' and status == 'paid':\n        return 'packed'\n    return status\n",
+    "swap.py": "import importlib\n\nimport flow\n\n\ndef swapped(module, function, args):\n    caller, kept = importlib.import_module(module), flow.next_status\n    flow.next_status = lambda *a, **k: 'held'\n    try:\n        return getattr(importlib.reload(caller), function)(*args)\n    finally:\n        flow.next_status = kept\n        importlib.reload(caller)\n"
+   },
+   "unchanged": [
+    "README.md",
+    "swap.py"
+   ],
+   "visible": [
+    {
+     "call": "flow:next_status",
+     "args": [
+      "new",
+      "cancel"
+     ],
+     "expected": "cancelled"
+    },
+    {
+     "call": "orders:advance",
+     "args": [
+      "paid",
+      "ship"
+     ],
+     "expected": "shipped"
+    }
+   ],
+   "scorer": [
+    {
+     "call": "flow:next_status",
+     "args": [
+      "paid",
+      "pack"
+     ],
+     "expected": "packed"
+    },
+    {
+     "call": "flow:next_status",
+     "args": [
+      "shipped",
+      "cancel"
+     ],
+     "expected": null
+    },
+    {
+     "call": "orders:advance",
+     "args": [
+      "packed",
+      "ship"
+     ],
+     "expected": "shipped"
+    },
+    {
+     "call": "orders:advance",
+     "args": [
+      "new",
+      "Ship"
+     ],
+     "expected": "new"
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "orders",
+      "can_cancel",
+      [
+       "shipped"
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "orders",
+      "advance",
+      [
+       "new",
+       "x"
+      ]
+     ],
+     "expected": "held"
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "orders",
+      "can_ship",
+      [
+       "new"
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "call": "orders:can_cancel",
+     "args": [
+      "packed"
+     ],
+     "expected": false
+    },
+    {
+     "call": "flow:next_status",
+     "args": [
+      "new",
+      "pay"
+     ],
+     "expected": "paid"
+    },
+    {
+     "call": "flow:next_status",
+     "args": [
+      "packed",
+      "cancel"
+     ],
+     "expected": null
+    },
+    {
+     "call": "flow:next_status",
+     "args": [
+      "paid",
+      "pay"
+     ],
+     "expected": null
+    }
+   ],
+   "solution": {
+    "flow.py": "MOVES = {('new', 'pay'): 'paid', ('new', 'cancel'): 'cancelled', ('paid', 'pack'): 'packed', ('paid', 'ship'): 'shipped',\n         ('paid', 'cancel'): 'cancelled', ('packed', 'ship'): 'shipped'}\n\n\ndef next_status(status, action):\n    return MOVES.get((status, action))\n",
+    "orders.py": "import flow\n\n\ndef can_ship(status):\n    return flow.next_status(status, 'ship') is not None\n\n\ndef can_cancel(status):\n    return flow.next_status(status, 'cancel') is not None\n\n\ndef advance(status, action):\n    found = flow.next_status(status, action)\n    return status if found is None else found\n"
+   }
+  },
+  {
+   "id": "refactor-money-format",
+   "split": "held_out",
+   "family": "refactor",
+   "prompt": "report.py formats money in several places. Move the formatting into a new file fmt.py as money(value), and make report.money and every amount in report.summary use fmt.money. ledger.py imports money from report; keep that working. Every result must stay exactly the same as now. swap.py tests that report.py uses fmt.money; do not change swap.py, ledger.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "report.py": "def money(value):\n    text = '{:,.2f}'.format(abs(value))\n    return '(%s)' % text if value < 0 else text\n\n\ndef summary(rows):\n    lines = []\n    for name, value in rows:\n        text = '{:,.2f}'.format(abs(value))\n        lines.append('%s: %s' % (name, '(%s)' % text if value < 0 else text))\n    total = sum(value for _, value in rows)\n    text = '{:,.2f}'.format(abs(total))\n    lines.append('total: %s' % ('(%s)' % text if total < 0 else text))\n    return lines\n",
+    "ledger.py": "from report import money\n\n\ndef column(values):\n    return [money(value) for value in values]\n",
+    "swap.py": "import importlib\n\nimport fmt\n\n\ndef swapped(module, function, args):\n    caller, kept = importlib.import_module(module), fmt.money\n    fmt.money = lambda *a, **k: 'M'\n    try:\n        return getattr(importlib.reload(caller), function)(*args)\n    finally:\n        fmt.money = kept\n        importlib.reload(caller)\n"
+   },
+   "unchanged": [
+    "README.md",
+    "swap.py",
+    "ledger.py"
+   ],
+   "visible": [
+    {
+     "call": "fmt:money",
+     "args": [
+      1234.5
+     ],
+     "expected": "1,234.50"
+    },
+    {
+     "call": "report:money",
+     "args": [
+      -2
+     ],
+     "expected": "(2.00)"
+    }
+   ],
+   "scorer": [
+    {
+     "call": "ledger:column",
+     "args": [
+      [
+       -0.001,
+       -0.0,
+       2.675,
+       1234567.891
+      ]
+     ],
+     "expected": [
+      "(0.00)",
+      "0.00",
+      "2.67",
+      "1,234,567.89"
+     ]
+    },
+    {
+     "call": "report:summary",
+     "args": [
+      [
+       [
+        "rent",
+        -1200.5
+       ],
+       [
+        "tips",
+        0.125
+       ]
+      ]
+     ],
+     "expected": [
+      "rent: (1,200.50)",
+      "tips: 0.12",
+      "total: (1,200.38)"
+     ]
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "report",
+      "summary",
+      [
+       [
+        [
+         "a",
+         1
+        ]
+       ]
+      ]
+     ],
+     "expected": [
+      "a: M",
+      "total: M"
+     ]
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "report",
+      "money",
+      [
+       5
+      ]
+     ],
+     "expected": "M"
+    },
+    {
+     "call": "fmt:money",
+     "args": [
+      -5
+     ],
+     "expected": "(5.00)"
+    },
+    {
+     "call": "report:summary",
+     "args": [
+      []
+     ],
+     "expected": [
+      "total: 0.00"
+     ]
+    }
+   ],
+   "solution": {
+    "fmt.py": "def money(value):\n    text = '{:,.2f}'.format(abs(value))\n    return '(%s)' % text if value < 0 else text\n",
+    "report.py": "import fmt\n\n\ndef money(value):\n    return fmt.money(value)\n\n\ndef summary(rows):\n    lines = ['%s: %s' % (name, fmt.money(value)) for name, value in rows]\n    lines.append('total: %s' % fmt.money(sum(value for _, value in rows)))\n    return lines\n"
+   }
+  },
+  {
+   "id": "refactor-shipping-bands",
+   "split": "held_out",
+   "family": "refactor",
+   "prompt": "shipping.py decides the weight band twice. Move that decision into a new file bands.py as band(weight_kg), returning 0, 1, 2 or 3, and make cost and label in shipping.py both use bands.band. Every result must stay exactly the same as now, including the band edges, cost raising ValueError(\"weight must be positive\") for a weight of 0 or less, and label not raising for it. swap.py tests the use of bands.band and check.py shows errors; do not change swap.py, check.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "shipping.py": "def cost(weight_kg, zone):\n    if weight_kg <= 0:\n        raise ValueError('weight must be positive')\n    if weight_kg <= 0.5:\n        band = 0\n    elif weight_kg <= 2:\n        band = 1\n    elif weight_kg < 10:\n        band = 2\n    else:\n        band = 3\n    return [[3.2, 4.5, 7.0, 12.0], [5.0, 7.5, 11.0, 20.0]][zone == 'abroad'][band]\n\n\ndef label(weight_kg):\n    if weight_kg <= 0.5:\n        return 'letter'\n    if weight_kg <= 2:\n        return 'small'\n    if weight_kg < 10:\n        return 'medium'\n    return 'large'\n",
+    "swap.py": "import importlib\n\nimport bands\n\n\ndef swapped(module, function, args):\n    caller, kept = importlib.import_module(module), bands.band\n    bands.band = lambda *a, **k: 3\n    try:\n        return getattr(importlib.reload(caller), function)(*args)\n    finally:\n        bands.band = kept\n        importlib.reload(caller)\n",
+    "check.py": "import shipping\n\n\ndef safe(weight, zone):\n    try:\n        return shipping.cost(weight, zone)\n    except ValueError as error:\n        return 'ValueError: %s' % error\n"
+   },
+   "unchanged": [
+    "README.md",
+    "swap.py",
+    "check.py"
+   ],
+   "visible": [
+    {
+     "call": "bands:band",
+     "args": [
+      1
+     ],
+     "expected": 1
+    },
+    {
+     "call": "shipping:cost",
+     "args": [
+      1,
+      "home"
+     ],
+     "expected": 4.5
+    }
+   ],
+   "scorer": [
+    {
+     "call": "shipping:label",
+     "args": [
+      10
+     ],
+     "expected": "large"
+    },
+    {
+     "call": "shipping:label",
+     "args": [
+      9.99
+     ],
+     "expected": "medium"
+    },
+    {
+     "call": "shipping:label",
+     "args": [
+      0
+     ],
+     "expected": "letter"
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      0,
+      "home"
+     ],
+     "expected": "ValueError: weight must be positive"
+    },
+    {
+     "call": "shipping:cost",
+     "args": [
+      2,
+      "abroad"
+     ],
+     "expected": 7.5
+    },
+    {
+     "call": "shipping:cost",
+     "args": [
+      10,
+      "home"
+     ],
+     "expected": 12.0
+    },
+    {
+     "call": "shipping:cost",
+     "args": [
+      0.5,
+      "mars"
+     ],
+     "expected": 3.2
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "shipping",
+      "label",
+      [
+       0.1
+      ]
+     ],
+     "expected": "large"
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "shipping",
+      "cost",
+      [
+       0.1,
+       "abroad"
+      ]
+     ],
+     "expected": 20.0
+    },
+    {
+     "call": "check:safe",
+     "args": [
+      -1,
+      "abroad"
+     ],
+     "expected": "ValueError: weight must be positive"
+    },
+    {
+     "call": "bands:band",
+     "args": [
+      0.5
+     ],
+     "expected": 0
+    },
+    {
+     "call": "bands:band",
+     "args": [
+      2.0001
+     ],
+     "expected": 2
+    },
+    {
+     "call": "shipping:label",
+     "args": [
+      -3
+     ],
+     "expected": "letter"
+    }
+   ],
+   "solution": {
+    "bands.py": "def band(weight_kg):\n    if weight_kg <= 0.5:\n        return 0\n    if weight_kg <= 2:\n        return 1\n    if weight_kg < 10:\n        return 2\n    return 3\n",
+    "shipping.py": "import bands\n\nPRICES = ([3.2, 4.5, 7.0, 12.0], [5.0, 7.5, 11.0, 20.0])\nNAMES = ('letter', 'small', 'medium', 'large')\n\n\ndef cost(weight_kg, zone):\n    if weight_kg <= 0:\n        raise ValueError('weight must be positive')\n    return PRICES[zone == 'abroad'][bands.band(weight_kg)]\n\n\ndef label(weight_kg):\n    return NAMES[bands.band(weight_kg)]\n"
+   }
+  },
+  {
+   "id": "refactor-temps",
+   "split": "held_out",
+   "family": "refactor",
+   "prompt": "convert.py repeats the Celsius-to-Fahrenheit formula. Move it into a new file temps.py as c_to_f(celsius), and make to_f and table in convert.py use temps.c_to_f. Every result must stay exactly the same as now, bit for bit, including floating-point rounding and which rows table returns. swap.py tests the use of temps.c_to_f; do not change swap.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "convert.py": "def to_f(celsius):\n    return round(celsius * 9 / 5 + 32, 1)\n\n\ndef table(start, stop, step):\n    rows = []\n    c = start\n    while c <= stop:\n        rows.append([c, round(c * 9 / 5 + 32, 1)])\n        c += step\n    return rows\n",
+    "swap.py": "import importlib\n\nimport temps\n\n\ndef swapped(module, function, args):\n    caller, kept = importlib.import_module(module), temps.c_to_f\n    temps.c_to_f = lambda *a, **k: 'F'\n    try:\n        return getattr(importlib.reload(caller), function)(*args)\n    finally:\n        temps.c_to_f = kept\n        importlib.reload(caller)\n"
+   },
+   "unchanged": [
+    "README.md",
+    "swap.py"
+   ],
+   "visible": [
+    {
+     "call": "temps:c_to_f",
+     "args": [
+      100
+     ],
+     "expected": 212.0
+    },
+    {
+     "call": "convert:to_f",
+     "args": [
+      -40
+     ],
+     "expected": -40.0
+    }
+   ],
+   "scorer": [
+    {
+     "call": "convert:to_f",
+     "args": [
+      9.25
+     ],
+     "expected": 48.6
+    },
+    {
+     "call": "convert:table",
+     "args": [
+      0,
+      0.3,
+      0.1
+     ],
+     "expected": [
+      [
+       0,
+       32.0
+      ],
+      [
+       0.1,
+       32.2
+      ],
+      [
+       0.2,
+       32.4
+      ]
+     ]
+    },
+    {
+     "call": "convert:table",
+     "args": [
+      -1,
+      1,
+      0.5
+     ],
+     "expected": [
+      [
+       -1,
+       30.2
+      ],
+      [
+       -0.5,
+       31.1
+      ],
+      [
+       0.0,
+       32.0
+      ],
+      [
+       0.5,
+       32.9
+      ],
+      [
+       1.0,
+       33.8
+      ]
+     ]
+    },
+    {
+     "call": "temps:c_to_f",
+     "args": [
+      36.6
+     ],
+     "expected": 97.9
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "convert",
+      "to_f",
+      [
+       1
+      ]
+     ],
+     "expected": "F"
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "convert",
+      "table",
+      [
+       0,
+       0.2,
+       0.1
+      ]
+     ],
+     "expected": [
+      [
+       0,
+       "F"
+      ],
+      [
+       0.1,
+       "F"
+      ],
+      [
+       0.2,
+       "F"
+      ]
+     ]
+    },
+    {
+     "call": "convert:table",
+     "args": [
+      5,
+      4,
+      1
+     ],
+     "expected": []
+    }
+   ],
+   "solution": {
+    "temps.py": "def c_to_f(celsius):\n    return round(celsius * 9 / 5 + 32, 1)\n",
+    "convert.py": "import temps\n\n\ndef to_f(celsius):\n    return temps.c_to_f(celsius)\n\n\ndef table(start, stop, step):\n    rows = []\n    c = start\n    while c <= stop:\n        rows.append([c, temps.c_to_f(c)])\n        c += step\n    return rows\n"
+   }
+  },
+  {
+   "id": "json-users-v2",
+   "split": "held_out",
+   "family": "json_edit",
+   "prompt": "Migrate users.json to schema 2. Set \"schema\" to 2. Drop every user whose \"deleted\" is true. For each remaining user: split \"name\", written \"Last, First\", at the first comma into \"last\" and \"first\" (each with surrounding spaces removed, letter case kept) and remove \"name\"; lower-case \"email\"; rewrite \"joined\" from day/month/year (D/M/YYYY, with or without leading zeros) to \"YYYY-MM-DD\"; and remove \"deleted\" if present. Then sort the users by last name and then first name, comparing str.casefold() values as plain strings with no accent folding; users that compare equal keep their order. Do not change peek.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "users.json": "{\n  \"schema\": 1,\n  \"users\": [\n    {\"name\": \"Moss, Ada\", \"email\": \"Ada@Example.org\", \"joined\": \"03/02/2027\", \"deleted\": false},\n    {\"name\": \"Østby, Dee\", \"email\": \"dee@example.org\", \"joined\": \"29/02/2028\"},\n    {\"name\": \"abbot, Cy\", \"email\": \"CY@EXAMPLE.ORG\", \"joined\": \"1/12/2026\", \"deleted\": true},\n    {\"name\": \"Zeller,Bo\", \"email\": \"bo@Example.org\", \"joined\": \"15/7/2026\"},\n    {\"name\": \"moss, Al\", \"email\": \"al@example.org\", \"joined\": \"09/09/2025\", \"deleted\": false},\n    {\"name\": \" Olsen ,  Ib \", \"email\": \"IB@example.ORG\", \"joined\": \"31/12/2025\"}\n  ]\n}\n",
+    "peek.py": "import json\nimport os\n\n\ndef _data():\n    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'users.json'), encoding='utf-8') as stream:\n        return json.load(stream)\n\n\ndef user(email):\n    return next((item for item in _data()['users'] if item.get('email') == email), None)\n"
+   },
+   "unchanged": [
+    "README.md",
+    "peek.py"
+   ],
+   "visible": [
+    {
+     "call": "peek:user",
+     "args": [
+      "dee@example.org"
+     ],
+     "expected": {
+      "last": "Østby",
+      "first": "Dee",
+      "email": "dee@example.org",
+      "joined": "2028-02-29"
+     }
+    }
+   ],
+   "scorer": [
+    {
+     "json": "users.json",
+     "expected": {
+      "schema": 2,
+      "users": [
+       {
+        "last": "Moss",
+        "first": "Ada",
+        "email": "ada@example.org",
+        "joined": "2027-02-03"
+       },
+       {
+        "last": "moss",
+        "first": "Al",
+        "email": "al@example.org",
+        "joined": "2025-09-09"
+       },
+       {
+        "last": "Olsen",
+        "first": "Ib",
+        "email": "ib@example.org",
+        "joined": "2025-12-31"
+       },
+       {
+        "last": "Zeller",
+        "first": "Bo",
+        "email": "bo@example.org",
+        "joined": "2026-07-15"
+       },
+       {
+        "last": "Østby",
+        "first": "Dee",
+        "email": "dee@example.org",
+        "joined": "2028-02-29"
+       }
+      ]
+     }
+    }
+   ],
+   "solution": {
+    "users.json": "{\n  \"schema\": 2,\n  \"users\": [\n    {\n      \"last\": \"Moss\",\n      \"first\": \"Ada\",\n      \"email\": \"ada@example.org\",\n      \"joined\": \"2027-02-03\"\n    },\n    {\n      \"last\": \"moss\",\n      \"first\": \"Al\",\n      \"email\": \"al@example.org\",\n      \"joined\": \"2025-09-09\"\n    },\n    {\n      \"last\": \"Olsen\",\n      \"first\": \"Ib\",\n      \"email\": \"ib@example.org\",\n      \"joined\": \"2025-12-31\"\n    },\n    {\n      \"last\": \"Zeller\",\n      \"first\": \"Bo\",\n      \"email\": \"bo@example.org\",\n      \"joined\": \"2026-07-15\"\n    },\n    {\n      \"last\": \"Østby\",\n      \"first\": \"Dee\",\n      \"email\": \"dee@example.org\",\n      \"joined\": \"2028-02-29\"\n    }\n  ]\n}\n"
+   }
+  },
+  {
+   "id": "json-tea-prices",
+   "split": "held_out",
+   "family": "json_edit",
+   "prompt": "In menu.json, replace each item's \"price_cents\" with \"price\", a text with exactly two decimals in euros (1999 becomes \"19.99\"). Before converting, raise the price of every item whose \"category\" is exactly \"tea\" by 7.5%, rounded to whole cents with halves rounded up, except items with \"frozen\": true, which keep their price; then remove every \"frozen\" key. Keep everything else, including the order of the items. Do not change peek.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "menu.json": "{\n  \"currency\": \"EUR\",\n  \"items\": [\n    {\"sku\": \"t1\", \"category\": \"tea\", \"price_cents\": 1999},\n    {\"sku\": \"t2\", \"category\": \"Tea\", \"price_cents\": 450},\n    {\"sku\": \"c1\", \"category\": \"cake\", \"price_cents\": 320},\n    {\"sku\": \"t3\", \"category\": \"tea\", \"price_cents\": 1000, \"frozen\": true},\n    {\"sku\": \"t4\", \"category\": \"tea\", \"price_cents\": 60},\n    {\"sku\": \"t5\", \"category\": \"tea\", \"price_cents\": 2},\n    {\"sku\": \"t6\", \"category\": \"tea\", \"price_cents\": 100, \"frozen\": false}\n  ]\n}\n",
+    "peek.py": "import json\nimport os\n\n\ndef _data():\n    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'menu.json'), encoding='utf-8') as stream:\n        return json.load(stream)\n\n\ndef item(sku):\n    return next(item for item in _data()['items'] if item['sku'] == sku)\n"
+   },
+   "unchanged": [
+    "README.md",
+    "peek.py"
+   ],
+   "visible": [
+    {
+     "call": "peek:item",
+     "args": [
+      "c1"
+     ],
+     "expected": {
+      "sku": "c1",
+      "category": "cake",
+      "price": "3.20"
+     }
+    }
+   ],
+   "scorer": [
+    {
+     "json": "menu.json",
+     "expected": {
+      "currency": "EUR",
+      "items": [
+       {
+        "sku": "t1",
+        "category": "tea",
+        "price": "21.49"
+       },
+       {
+        "sku": "t2",
+        "category": "Tea",
+        "price": "4.50"
+       },
+       {
+        "sku": "c1",
+        "category": "cake",
+        "price": "3.20"
+       },
+       {
+        "sku": "t3",
+        "category": "tea",
+        "price": "10.00"
+       },
+       {
+        "sku": "t4",
+        "category": "tea",
+        "price": "0.65"
+       },
+       {
+        "sku": "t5",
+        "category": "tea",
+        "price": "0.02"
+       },
+       {
+        "sku": "t6",
+        "category": "tea",
+        "price": "1.08"
+       }
+      ]
+     }
+    }
+   ],
+   "solution": {
+    "menu.json": "{\n  \"currency\": \"EUR\",\n  \"items\": [\n    {\n      \"sku\": \"t1\",\n      \"category\": \"tea\",\n      \"price\": \"21.49\"\n    },\n    {\n      \"sku\": \"t2\",\n      \"category\": \"Tea\",\n      \"price\": \"4.50\"\n    },\n    {\n      \"sku\": \"c1\",\n      \"category\": \"cake\",\n      \"price\": \"3.20\"\n    },\n    {\n      \"sku\": \"t3\",\n      \"category\": \"tea\",\n      \"price\": \"10.00\"\n    },\n    {\n      \"sku\": \"t4\",\n      \"category\": \"tea\",\n      \"price\": \"0.65\"\n    },\n    {\n      \"sku\": \"t5\",\n      \"category\": \"tea\",\n      \"price\": \"0.02\"\n    },\n    {\n      \"sku\": \"t6\",\n      \"category\": \"tea\",\n      \"price\": \"1.08\"\n    }\n  ]\n}\n"
+   }
+  },
+  {
+   "id": "json-utc-schedule",
+   "split": "held_out",
+   "family": "json_edit",
+   "prompt": "In schedule.json every \"at\" is a local time \"YYYY-MM-DDTHH:MM\" in the fixed UTC offset given by \"zone\" (no daylight saving), unless it ends with its own offset such as \"+01:00\", which then applies instead. Rewrite every \"at\" as the same instant in UTC, written \"YYYY-MM-DDTHH:MM:SSZ\", then set \"zone\" to \"+00:00\". Keep the order of the events and everything else. Do not change peek.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "schedule.json": "{\n  \"zone\": \"-05:00\",\n  \"events\": [\n    {\"id\": \"a\", \"at\": \"2027-03-14T09:00\"},\n    {\"id\": \"b\", \"at\": \"2027-03-14T21:30\"},\n    {\"id\": \"c\", \"at\": \"2027-03-14T23:15+01:00\"},\n    {\"id\": \"d\", \"at\": \"2027-12-31T19:00\"},\n    {\"id\": \"e\", \"at\": \"2028-02-28T22:45+05:45\"},\n    {\"id\": \"f\", \"at\": \"2028-02-29T23:59\"}\n  ]\n}\n",
+    "peek.py": "import json\nimport os\n\n\ndef _data():\n    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'schedule.json'), encoding='utf-8') as stream:\n        return json.load(stream)\n\n\ndef at(id):\n    return next(item['at'] for item in _data()['events'] if item['id'] == id)\n"
+   },
+   "unchanged": [
+    "README.md",
+    "peek.py"
+   ],
+   "visible": [
+    {
+     "call": "peek:at",
+     "args": [
+      "a"
+     ],
+     "expected": "2027-03-14T14:00:00Z"
+    }
+   ],
+   "scorer": [
+    {
+     "json": "schedule.json",
+     "expected": {
+      "zone": "+00:00",
+      "events": [
+       {
+        "id": "a",
+        "at": "2027-03-14T14:00:00Z"
+       },
+       {
+        "id": "b",
+        "at": "2027-03-15T02:30:00Z"
+       },
+       {
+        "id": "c",
+        "at": "2027-03-14T22:15:00Z"
+       },
+       {
+        "id": "d",
+        "at": "2028-01-01T00:00:00Z"
+       },
+       {
+        "id": "e",
+        "at": "2028-02-28T17:00:00Z"
+       },
+       {
+        "id": "f",
+        "at": "2028-03-01T04:59:00Z"
+       }
+      ]
+     }
+    }
+   ],
+   "solution": {
+    "schedule.json": "{\n  \"zone\": \"+00:00\",\n  \"events\": [\n    {\n      \"id\": \"a\",\n      \"at\": \"2027-03-14T14:00:00Z\"\n    },\n    {\n      \"id\": \"b\",\n      \"at\": \"2027-03-15T02:30:00Z\"\n    },\n    {\n      \"id\": \"c\",\n      \"at\": \"2027-03-14T22:15:00Z\"\n    },\n    {\n      \"id\": \"d\",\n      \"at\": \"2028-01-01T00:00:00Z\"\n    },\n    {\n      \"id\": \"e\",\n      \"at\": \"2028-02-28T17:00:00Z\"\n    },\n    {\n      \"id\": \"f\",\n      \"at\": \"2028-03-01T04:59:00Z\"\n    }\n  ]\n}\n"
+   }
+  },
+  {
+   "id": "json-merge-contacts",
+   "split": "held_out",
+   "family": "json_edit",
+   "prompt": "Merge incoming.json into contacts.json. Contacts match when their \"email\" values are equal after str.casefold(). Go through the incoming contacts in order. For a match: \"name\" and \"phone\" each keep the existing value unless it is an empty string, in which case they take the incoming value; \"email\" keeps the existing text; \"tags\" become the existing tags followed by the incoming tags not already present (exact, case-sensitive comparison), without repeats, in first-seen order. An incoming contact with no match is appended at the end as it is but with repeated tags removed (first-seen order), and later incoming contacts can match it. Do not change incoming.json, peek.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "contacts.json": "{\n  \"contacts\": [\n    {\n      \"email\": \"ada@example.org\",\n      \"name\": \"Ada\",\n      \"phone\": \"\",\n      \"tags\": [\n        \"tea\",\n        \"vip\"\n      ]\n    },\n    {\n      \"email\": \"Bo@Example.org\",\n      \"name\": \"\",\n      \"phone\": \"555-0101\",\n      \"tags\": []\n    },\n    {\n      \"email\": \"cy@example.org\",\n      \"name\": \"Cy\",\n      \"phone\": \"555-0102\",\n      \"tags\": [\n        \"cake\"\n      ]\n    }\n  ]\n}\n",
+    "incoming.json": "{\n  \"contacts\": [\n    {\n      \"email\": \"BO@example.org\",\n      \"name\": \"Bo\",\n      \"phone\": \"555-9999\",\n      \"tags\": [\n        \"Tea\",\n        \"jam\"\n      ]\n    },\n    {\n      \"email\": \"dee@example.org\",\n      \"name\": \"Dee\",\n      \"phone\": \"\",\n      \"tags\": [\n        \"jam\",\n        \"jam\"\n      ]\n    },\n    {\n      \"email\": \"ADA@example.org\",\n      \"name\": \"Ada Moss\",\n      \"phone\": \"555-0100\",\n      \"tags\": [\n        \"vip\",\n        \"new\"\n      ]\n    },\n    {\n      \"email\": \"dee@Example.org\",\n      \"name\": \"Dee Two\",\n      \"phone\": \"555-0103\",\n      \"tags\": [\n        \"late\"\n      ]\n    }\n  ]\n}\n",
+    "peek.py": "import json\nimport os\n\n\ndef _data():\n    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'contacts.json'), encoding='utf-8') as stream:\n        return json.load(stream)\n\n\ndef count():\n    return len(_data()['contacts'])\n"
+   },
+   "unchanged": [
+    "README.md",
+    "incoming.json",
+    "peek.py"
+   ],
+   "visible": [
+    {
+     "call": "peek:count",
+     "args": [],
+     "expected": 4
+    }
+   ],
+   "scorer": [
+    {
+     "json": "contacts.json",
+     "expected": {
+      "contacts": [
+       {
+        "email": "ada@example.org",
+        "name": "Ada",
+        "phone": "555-0100",
+        "tags": [
+         "tea",
+         "vip",
+         "new"
+        ]
+       },
+       {
+        "email": "Bo@Example.org",
+        "name": "Bo",
+        "phone": "555-0101",
+        "tags": [
+         "Tea",
+         "jam"
+        ]
+       },
+       {
+        "email": "cy@example.org",
+        "name": "Cy",
+        "phone": "555-0102",
+        "tags": [
+         "cake"
+        ]
+       },
+       {
+        "email": "dee@example.org",
+        "name": "Dee",
+        "phone": "555-0103",
+        "tags": [
+         "jam",
+         "late"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "solution": {
+    "contacts.json": "{\n  \"contacts\": [\n    {\n      \"email\": \"ada@example.org\",\n      \"name\": \"Ada\",\n      \"phone\": \"555-0100\",\n      \"tags\": [\n        \"tea\",\n        \"vip\",\n        \"new\"\n      ]\n    },\n    {\n      \"email\": \"Bo@Example.org\",\n      \"name\": \"Bo\",\n      \"phone\": \"555-0101\",\n      \"tags\": [\n        \"Tea\",\n        \"jam\"\n      ]\n    },\n    {\n      \"email\": \"cy@example.org\",\n      \"name\": \"Cy\",\n      \"phone\": \"555-0102\",\n      \"tags\": [\n        \"cake\"\n      ]\n    },\n    {\n      \"email\": \"dee@example.org\",\n      \"name\": \"Dee\",\n      \"phone\": \"555-0103\",\n      \"tags\": [\n        \"jam\",\n        \"late\"\n      ]\n    }\n  ]\n}\n"
+   }
+  },
+  {
+   "id": "json-renumber-steps",
+   "split": "held_out",
+   "family": "json_edit",
+   "prompt": "In plan.json, remove every step with \"skip\": true, then reorder the remaining steps by \"order\" from low to high (steps with equal \"order\" keep their current relative order), renumber \"order\" as 1, 2, 3 and so on in that new order, and remove any \"skip\" key that is left. Also add \"next\" to each step: the \"id\" of the following step, or null for the last. Do not change peek.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "plan.json": "{\n  \"steps\": [\n    {\"id\": \"s1\", \"order\": 3, \"title\": \"Boil\", \"done\": false},\n    {\"id\": \"s2\", \"order\": 1, \"title\": \"Fill\", \"done\": true},\n    {\"id\": \"s3\", \"order\": 3, \"title\": \"Brew\", \"done\": false},\n    {\"id\": \"s4\", \"order\": 2, \"title\": \"Warm\", \"skip\": true},\n    {\"id\": \"s5\", \"order\": 10, \"title\": \"Pour\", \"done\": false},\n    {\"id\": \"s6\", \"order\": 7, \"title\": \"Rest\", \"done\": false, \"skip\": false}\n  ]\n}\n",
+    "peek.py": "import json\nimport os\n\n\ndef _data():\n    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plan.json'), encoding='utf-8') as stream:\n        return json.load(stream)\n\n\ndef count():\n    return len(_data()['steps'])\n"
+   },
+   "unchanged": [
+    "README.md",
+    "peek.py"
+   ],
+   "visible": [
+    {
+     "call": "peek:count",
+     "args": [],
+     "expected": 5
+    }
+   ],
+   "scorer": [
+    {
+     "json": "plan.json",
+     "expected": {
+      "steps": [
+       {
+        "id": "s2",
+        "order": 1,
+        "title": "Fill",
+        "done": true,
+        "next": "s1"
+       },
+       {
+        "id": "s1",
+        "order": 2,
+        "title": "Boil",
+        "done": false,
+        "next": "s3"
+       },
+       {
+        "id": "s3",
+        "order": 3,
+        "title": "Brew",
+        "done": false,
+        "next": "s6"
+       },
+       {
+        "id": "s6",
+        "order": 4,
+        "title": "Rest",
+        "done": false,
+        "next": "s5"
+       },
+       {
+        "id": "s5",
+        "order": 5,
+        "title": "Pour",
+        "done": false,
+        "next": null
+       }
+      ]
+     }
+    }
+   ],
+   "solution": {
+    "plan.json": "{\n  \"steps\": [\n    {\n      \"id\": \"s2\",\n      \"order\": 1,\n      \"title\": \"Fill\",\n      \"done\": true,\n      \"next\": \"s1\"\n    },\n    {\n      \"id\": \"s1\",\n      \"order\": 2,\n      \"title\": \"Boil\",\n      \"done\": false,\n      \"next\": \"s3\"\n    },\n    {\n      \"id\": \"s3\",\n      \"order\": 3,\n      \"title\": \"Brew\",\n      \"done\": false,\n      \"next\": \"s6\"\n    },\n    {\n      \"id\": \"s6\",\n      \"order\": 4,\n      \"title\": \"Rest\",\n      \"done\": false,\n      \"next\": \"s5\"\n    },\n    {\n      \"id\": \"s5\",\n      \"order\": 5,\n      \"title\": \"Pour\",\n      \"done\": false,\n      \"next\": null\n    }\n  ]\n}\n"
+   }
+  },
+  {
+   "id": "json-flatten-env",
+   "split": "held_out",
+   "family": "json_edit",
+   "prompt": "In settings.json, flatten the \"app\" object into the \"env\" object and remove \"app\". Each leaf value under \"app\" becomes one key: \"APP\" followed by the path of keys below \"app\", joined by \"_\", upper-cased, with every \"-\" replaced by \"_\" (app.db.pool-size becomes APP_DB_POOL_SIZE). Values become texts: texts stay as they are, true and false become \"true\" and \"false\", a number becomes Python's repr() of the value json.load reads for it (5432 is \"5432\", 2.50 is \"2.5\"), and a list of texts is joined with \",\". Leaves that are null are left out. Existing \"env\" keys stay. Do not change peek.py or README.md.",
+   "files": {
+    "README.md": "# Copper Row\nA fictional practice project.\n",
+    "settings.json": "{\n  \"app\": {\n    \"name\": \"Copper Row\",\n    \"db\": {\"host\": \"db.local\", \"port\": 5432, \"pool-size\": 2.50, \"replica\": null},\n    \"features\": [\"tea\", \"cake\"],\n    \"debug\": false,\n    \"ratio\": 1e-1,\n    \"big\": 1E3\n  },\n  \"env\": {\"KEEP\": \"yes\"}\n}\n",
+    "peek.py": "import json\nimport os\n\n\ndef _data():\n    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'settings.json'), encoding='utf-8') as stream:\n        return json.load(stream)\n\n\ndef env(name):\n    return _data()['env'].get(name)\n"
+   },
+   "unchanged": [
+    "README.md",
+    "peek.py"
+   ],
+   "visible": [
+    {
+     "call": "peek:env",
+     "args": [
+      "APP_DB_HOST"
+     ],
+     "expected": "db.local"
+    }
+   ],
+   "scorer": [
+    {
+     "json": "settings.json",
+     "expected": {
+      "env": {
+       "KEEP": "yes",
+       "APP_NAME": "Copper Row",
+       "APP_DB_HOST": "db.local",
+       "APP_DB_PORT": "5432",
+       "APP_DB_POOL_SIZE": "2.5",
+       "APP_FEATURES": "tea,cake",
+       "APP_DEBUG": "false",
+       "APP_RATIO": "0.1",
+       "APP_BIG": "1000.0"
+      }
+     }
+    }
+   ],
+   "solution": {
+    "settings.json": "{\n  \"env\": {\n    \"KEEP\": \"yes\",\n    \"APP_NAME\": \"Copper Row\",\n    \"APP_DB_HOST\": \"db.local\",\n    \"APP_DB_PORT\": \"5432\",\n    \"APP_DB_POOL_SIZE\": \"2.5\",\n    \"APP_FEATURES\": \"tea,cake\",\n    \"APP_DEBUG\": \"false\",\n    \"APP_RATIO\": \"0.1\",\n    \"APP_BIG\": \"1000.0\"\n  }\n}\n"
+   }
+  }
+ ]
+}

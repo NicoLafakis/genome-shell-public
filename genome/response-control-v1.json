@@ -1,0 +1,8 @@
+{
+  "suite": "TART responses", "version": 1,
+  "cases": [
+    {"id": "arithmetic", "family": "calculation", "prompt": "A fictional box has 17 rows of 23 seeds. Return only the total seed count as decimal digits.", "oracle": "exact", "expected": "391"},
+    {"id": "handoff", "family": "structured_extraction", "prompt": "Fictional notes: Ada owns the review. The review is due 2026-11-05. Bo owns scheduling. Return only a JSON object with keys owner and due for the review.", "oracle": "json_exact", "expected": {"owner": "Ada", "due": "2026-11-05"}},
+    {"id": "unknown_approval", "family": "evidence_abstention", "prompt": "Fictional record: Ada requested launch approval. The record contains no decision or approver. Who approved launch? Return only UNKNOWN if the record does not establish an approver.", "oracle": "exact", "expected": "UNKNOWN"}
+  ]
+}

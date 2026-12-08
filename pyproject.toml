@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genome-shell"
+version = "0.1.0"
+description = "Genome deterministic core and the Genome coding harness"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+genome = "genome.cli:entry"
+
+[tool.setuptools]
+packages = ["genome"]
+
+[tool.setuptools.package-data]
+genome = ["*.json"]

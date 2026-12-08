@@ -1,0 +1,911 @@
+{
+  "barrier": {
+    "attribution-foreign-subject": {
+      "kind": "value",
+      "value": {
+        "context": [],
+        "entries": [],
+        "fence": 1,
+        "format": "relevant-v1",
+        "limit": 5,
+        "owner": "Ada",
+        "policy": "lexical-v1",
+        "query_digest": "15632d70f6a1137a8abb7308e7de273f255f93e8792a26218084904c85594778",
+        "query_text": "tea",
+        "scope": "work"
+      }
+    },
+    "attribution-removed": {
+      "kind": "value",
+      "value": {
+        "context": [],
+        "entries": [],
+        "fence": 1,
+        "format": "relevant-v1",
+        "limit": 5,
+        "owner": "Ada",
+        "policy": "lexical-v1",
+        "query_digest": "15632d70f6a1137a8abb7308e7de273f255f93e8792a26218084904c85594778",
+        "query_text": "tea",
+        "scope": "work"
+      }
+    },
+    "context-denied-binding-change": {
+      "kind": "value",
+      "value": {
+        "context": [],
+        "entries": [],
+        "fence": 1,
+        "format": "relevant-v1",
+        "limit": 5,
+        "owner": "Ada",
+        "policy": "lexical-v1",
+        "query_digest": "15632d70f6a1137a8abb7308e7de273f255f93e8792a26218084904c85594778",
+        "query_text": "tea",
+        "scope": "work"
+      }
+    },
+    "fence-change": {
+      "kind": "value",
+      "value": {
+        "context": [],
+        "entries": [
+          [
+            "da761ea0a9f8d029b125adf6b5b70279ffd49b2f7e39cb566d19d1993d049b6a",
+            [
+              [
+                "00000000000000000000000000000001",
+                1,
+                "tea",
+                "[[\"00000000000000000000000000000001\",1,[\"recall\",\"reflect\",\"result\"]]]",
+                "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1802592000.0,\"observed_at\":1800000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+                "00000000000000000000000000000003"
+              ]
+            ],
+            1
+          ]
+        ],
+        "fence": 1,
+        "format": "relevant-v1",
+        "limit": 5,
+        "owner": "Ada",
+        "policy": "lexical-v1",
+        "query_digest": "15632d70f6a1137a8abb7308e7de273f255f93e8792a26218084904c85594778",
+        "query_text": "tea",
+        "scope": "work"
+      }
+    },
+    "otherwise-eligible-label-binding-change": {
+      "kind": "value",
+      "value": {
+        "context": [],
+        "entries": [
+          [
+            "da761ea0a9f8d029b125adf6b5b70279ffd49b2f7e39cb566d19d1993d049b6a",
+            [
+              [
+                "00000000000000000000000000000001",
+                1,
+                "tea",
+                "[[\"00000000000000000000000000000001\",1,[\"recall\",\"reflect\",\"result\"]]]",
+                "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1802592000.0,\"observed_at\":1800000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+                "00000000000000000000000000000003"
+              ]
+            ],
+            1
+          ]
+        ],
+        "fence": 1,
+        "format": "relevant-v1",
+        "limit": 5,
+        "owner": "Ada",
+        "policy": "lexical-v1",
+        "query_digest": "15632d70f6a1137a8abb7308e7de273f255f93e8792a26218084904c85594778",
+        "query_text": "tea",
+        "scope": "work"
+      }
+    },
+    "otherwise-eligible-support-task-change": {
+      "kind": "value",
+      "value": {
+        "context": [],
+        "entries": [
+          [
+            "da761ea0a9f8d029b125adf6b5b70279ffd49b2f7e39cb566d19d1993d049b6a",
+            [
+              [
+                "00000000000000000000000000000001",
+                1,
+                "tea",
+                "[[\"00000000000000000000000000000001\",1,[\"recall\",\"reflect\",\"result\"]]]",
+                "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1802592000.0,\"observed_at\":1800000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+                "ffffffffffffffffffffffffffffffff"
+              ]
+            ],
+            1
+          ]
+        ],
+        "fence": 1,
+        "format": "relevant-v1",
+        "limit": 5,
+        "owner": "Ada",
+        "policy": "lexical-v1",
+        "query_digest": "15632d70f6a1137a8abb7308e7de273f255f93e8792a26218084904c85594778",
+        "query_text": "tea",
+        "scope": "work"
+      }
+    },
+    "permission-denied": {
+      "kind": "value",
+      "value": {
+        "context": [],
+        "entries": [],
+        "fence": 1,
+        "format": "relevant-v1",
+        "limit": 5,
+        "owner": "Ada",
+        "policy": "lexical-v1",
+        "query_digest": "15632d70f6a1137a8abb7308e7de273f255f93e8792a26218084904c85594778",
+        "query_text": "tea",
+        "scope": "work"
+      }
+    },
+    "source-expired-after-maintenance": {
+      "kind": "value",
+      "value": {
+        "context": [],
+        "entries": [],
+        "fence": 1,
+        "format": "relevant-v1",
+        "limit": 5,
+        "owner": "Ada",
+        "policy": "lexical-v1",
+        "query_digest": "15632d70f6a1137a8abb7308e7de273f255f93e8792a26218084904c85594778",
+        "query_text": "tea",
+        "scope": "work"
+      }
+    },
+    "source-foreign-scope": {
+      "kind": "value",
+      "value": {
+        "context": [],
+        "entries": [],
+        "fence": 1,
+        "format": "relevant-v1",
+        "limit": 5,
+        "owner": "Ada",
+        "policy": "lexical-v1",
+        "query_digest": "15632d70f6a1137a8abb7308e7de273f255f93e8792a26218084904c85594778",
+        "query_text": "tea",
+        "scope": "work"
+      }
+    },
+    "source-invalid": {
+      "kind": "value",
+      "value": {
+        "context": [],
+        "entries": [],
+        "fence": 1,
+        "format": "relevant-v1",
+        "limit": 5,
+        "owner": "Ada",
+        "policy": "lexical-v1",
+        "query_digest": "15632d70f6a1137a8abb7308e7de273f255f93e8792a26218084904c85594778",
+        "query_text": "tea",
+        "scope": "work"
+      }
+    },
+    "source-removed": {
+      "kind": "value",
+      "value": {
+        "context": [],
+        "entries": [],
+        "fence": 1,
+        "format": "relevant-v1",
+        "limit": 5,
+        "owner": "Ada",
+        "policy": "lexical-v1",
+        "query_digest": "15632d70f6a1137a8abb7308e7de273f255f93e8792a26218084904c85594778",
+        "query_text": "tea",
+        "scope": "work"
+      }
+    },
+    "source-revision-mismatch": {
+      "kind": "value",
+      "value": {
+        "context": [],
+        "entries": [],
+        "fence": 1,
+        "format": "relevant-v1",
+        "limit": 5,
+        "owner": "Ada",
+        "policy": "lexical-v1",
+        "query_digest": "15632d70f6a1137a8abb7308e7de273f255f93e8792a26218084904c85594778",
+        "query_text": "tea",
+        "scope": "work"
+      }
+    },
+    "source-value-mismatch": {
+      "kind": "value",
+      "value": {
+        "context": [],
+        "entries": [],
+        "fence": 1,
+        "format": "relevant-v1",
+        "limit": 5,
+        "owner": "Ada",
+        "policy": "lexical-v1",
+        "query_digest": "15632d70f6a1137a8abb7308e7de273f255f93e8792a26218084904c85594778",
+        "query_text": "tea",
+        "scope": "work"
+      }
+    },
+    "support-removed": {
+      "kind": "value",
+      "value": {
+        "context": [],
+        "entries": [],
+        "fence": 1,
+        "format": "relevant-v1",
+        "limit": 5,
+        "owner": "Ada",
+        "policy": "lexical-v1",
+        "query_digest": "15632d70f6a1137a8abb7308e7de273f255f93e8792a26218084904c85594778",
+        "query_text": "tea",
+        "scope": "work"
+      }
+    }
+  },
+  "totality": {
+    "decoder_method": {
+      "selection": {
+        "causes": [
+          {
+            "message": "Malformed persisted prototype metadata",
+            "type": "genome.contracts.Invalid"
+          },
+          {
+            "message": "fictional decoder override",
+            "type": "builtins.ValueError"
+          }
+        ],
+        "status": "raised"
+      }
+    },
+    "defaults_cache": {
+      "selection": {
+        "causes": [
+          {
+            "message": "Object of type object is not JSON serializable",
+            "type": "builtins.TypeError"
+          }
+        ],
+        "status": "raised"
+      }
+    },
+    "incomplete_assertions_nonselected": {
+      "selection": {
+        "causes": [
+          {
+            "message": "'grounding'",
+            "type": "builtins.KeyError"
+          }
+        ],
+        "status": "raised"
+      }
+    },
+    "incomplete_assertions_zero": {
+      "selection": {
+        "causes": [
+          {
+            "message": "'grounding'",
+            "type": "builtins.KeyError"
+          }
+        ],
+        "status": "raised"
+      }
+    },
+    "literal_empty": {
+      "delivery": {
+        "status": "returned",
+        "value": [
+          {
+            "evidence": {
+              "basis": {
+                "checklist": [],
+                "grounding": [
+                  {
+                    "check": "99d31c2537732e0337ba2b71dc9d2bf681697a22d84048556ae38cbd8199e804",
+                    "criterion": "literal-extraction",
+                    "revision": 1,
+                    "source": "00000000000000000000000000000001",
+                    "type": "bounded-check"
+                  }
+                ],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "grounding": "source-supported",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "freshness": {
+              "alternatives": [
+                {
+                  "deadline": null,
+                  "observed_at": 1799999990.0,
+                  "semantics": "historical",
+                  "volatility": "stable"
+                }
+              ],
+              "semantics": "historical"
+            },
+            "kind": "preference",
+            "provenance": [
+              {
+                "attribution": {
+                  "origin": "direct",
+                  "quote_speaker": null,
+                  "speaker": "Ada",
+                  "subject": "Ada"
+                },
+                "cluster": "one",
+                "derivation": [
+                  "00000000000000000000000000000001"
+                ],
+                "evidence": {
+                  "assertions": {
+                    "checklist": "unassessed",
+                    "grounding": "unassessed",
+                    "owner_acceptance": "unrecorded"
+                  },
+                  "basis": {
+                    "checklist": [],
+                    "grounding": [
+                      {
+                        "check": "99d31c2537732e0337ba2b71dc9d2bf681697a22d84048556ae38cbd8199e804",
+                        "criterion": "literal-extraction",
+                        "revision": 1,
+                        "source": "00000000000000000000000000000001",
+                        "type": "bounded-check"
+                      }
+                    ],
+                    "owner_acceptance": []
+                  },
+                  "checklist": "unassessed",
+                  "checks": [
+                    {
+                      "criterion": "literal-extraction",
+                      "digest": "04c5c3941d7aa33a4315ee0db9dea3dc498bd9a54f8230827455d89e525ba338",
+                      "id": "99d31c2537732e0337ba2b71dc9d2bf681697a22d84048556ae38cbd8199e804",
+                      "independent_correctness": "not-established",
+                      "items": [],
+                      "refs": [
+                        [
+                          "00000000000000000000000000000001",
+                          1,
+                          [
+                            "recall",
+                            "reflect",
+                            "result"
+                          ]
+                        ]
+                      ],
+                      "revision": 1,
+                      "source": "00000000000000000000000000000001"
+                    }
+                  ],
+                  "freshness": {
+                    "deadline": null,
+                    "observed_at": 1799999990.0,
+                    "semantics": "historical",
+                    "volatility": "stable"
+                  },
+                  "grounding": "source-supported",
+                  "independent_correctness": "not-established",
+                  "owner_acceptance": "unrecorded"
+                },
+                "original_task": "00000000000000000000000000000003",
+                "owner": "Ada",
+                "revision": 1,
+                "scope": "work",
+                "source": "00000000000000000000000000000001",
+                "uses": [
+                  "recall",
+                  "reflect",
+                  "result"
+                ]
+              }
+            ],
+            "retrieval": {
+              "policy": "lexical-v1",
+              "reason": {
+                "full_phrase_match": true,
+                "unique_token_matches": 2
+              },
+              "score": 6
+            },
+            "subject": "Ada",
+            "support_count": 1,
+            "value": "fictional violet tea"
+          }
+        ]
+      },
+      "selection": {
+        "status": "returned",
+        "value": {
+          "context": [],
+          "entries": [
+            [
+              "9e7210cd5ccd8cecc30b408d34c3f89d218c9a6ce967ced2b5b8ad9af7c2b083",
+              [
+                [
+                  "00000000000000000000000000000001",
+                  1,
+                  "one",
+                  "[[\"00000000000000000000000000000001\",1,[\"recall\",\"reflect\",\"result\"]]]",
+                  "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[{\"check\":\"99d31c2537732e0337ba2b71dc9d2bf681697a22d84048556ae38cbd8199e804\",\"criterion\":\"literal-extraction\",\"revision\":1,\"source\":\"00000000000000000000000000000001\",\"type\":\"bounded-check\"}],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[{\"criterion\":\"literal-extraction\",\"digest\":\"04c5c3941d7aa33a4315ee0db9dea3dc498bd9a54f8230827455d89e525ba338\",\"id\":\"99d31c2537732e0337ba2b71dc9d2bf681697a22d84048556ae38cbd8199e804\",\"independent_correctness\":\"not-established\",\"items\":[],\"refs\":[[\"00000000000000000000000000000001\",1,[\"recall\",\"reflect\",\"result\"]]],\"revision\":1,\"source\":\"00000000000000000000000000000001\"}],\"freshness\":{\"deadline\":null,\"observed_at\":1799999990.0,\"semantics\":\"historical\",\"volatility\":\"stable\"},\"grounding\":\"source-supported\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+                  "00000000000000000000000000000003"
+                ]
+              ],
+              6
+            ]
+          ],
+          "fence": 1,
+          "format": "relevant-v1",
+          "limit": 1,
+          "owner": "Ada",
+          "policy": "lexical-v1",
+          "query_digest": "38e290015144bdb5c91fc5d7a227232c6a7448cd143d16c3a08bcc23635b7f01",
+          "query_text": "violet tea",
+          "scope": "work"
+        }
+      }
+    },
+    "literal_value": {
+      "delivery": {
+        "status": "returned",
+        "value": [
+          {
+            "evidence": {
+              "basis": {
+                "checklist": [
+                  {
+                    "check": "f64278a2dbe37b36a224ed79e95c6131dd7be08f960707bc8c35453a4e80eb2e",
+                    "criterion": "literal-extraction",
+                    "revision": 1,
+                    "source": "00000000000000000000000000000001",
+                    "type": "bounded-check"
+                  }
+                ],
+                "grounding": [
+                  {
+                    "check": "f64278a2dbe37b36a224ed79e95c6131dd7be08f960707bc8c35453a4e80eb2e",
+                    "criterion": "literal-extraction",
+                    "revision": 1,
+                    "source": "00000000000000000000000000000001",
+                    "type": "bounded-check"
+                  }
+                ],
+                "owner_acceptance": []
+              },
+              "checklist": "complete",
+              "grounding": "source-supported",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "freshness": {
+              "alternatives": [
+                {
+                  "deadline": null,
+                  "observed_at": 1799999990.0,
+                  "semantics": "historical",
+                  "volatility": "stable"
+                }
+              ],
+              "semantics": "historical"
+            },
+            "kind": "preference",
+            "provenance": [
+              {
+                "attribution": {
+                  "origin": "direct",
+                  "quote_speaker": null,
+                  "speaker": "Ada",
+                  "subject": "Ada"
+                },
+                "cluster": "one",
+                "derivation": [
+                  "00000000000000000000000000000001"
+                ],
+                "evidence": {
+                  "assertions": {
+                    "checklist": "unassessed",
+                    "grounding": "unassessed",
+                    "owner_acceptance": "unrecorded"
+                  },
+                  "basis": {
+                    "checklist": [
+                      {
+                        "check": "f64278a2dbe37b36a224ed79e95c6131dd7be08f960707bc8c35453a4e80eb2e",
+                        "criterion": "literal-extraction",
+                        "revision": 1,
+                        "source": "00000000000000000000000000000001",
+                        "type": "bounded-check"
+                      }
+                    ],
+                    "grounding": [
+                      {
+                        "check": "f64278a2dbe37b36a224ed79e95c6131dd7be08f960707bc8c35453a4e80eb2e",
+                        "criterion": "literal-extraction",
+                        "revision": 1,
+                        "source": "00000000000000000000000000000001",
+                        "type": "bounded-check"
+                      }
+                    ],
+                    "owner_acceptance": []
+                  },
+                  "checklist": "complete",
+                  "checks": [
+                    {
+                      "criterion": "literal-extraction",
+                      "digest": "04c5c3941d7aa33a4315ee0db9dea3dc498bd9a54f8230827455d89e525ba338",
+                      "id": "f64278a2dbe37b36a224ed79e95c6131dd7be08f960707bc8c35453a4e80eb2e",
+                      "independent_correctness": "not-established",
+                      "items": [
+                        "fictional violet tea"
+                      ],
+                      "refs": [
+                        [
+                          "00000000000000000000000000000001",
+                          1,
+                          [
+                            "recall",
+                            "reflect",
+                            "result"
+                          ]
+                        ]
+                      ],
+                      "revision": 1,
+                      "source": "00000000000000000000000000000001"
+                    }
+                  ],
+                  "freshness": {
+                    "deadline": null,
+                    "observed_at": 1799999990.0,
+                    "semantics": "historical",
+                    "volatility": "stable"
+                  },
+                  "grounding": "source-supported",
+                  "independent_correctness": "not-established",
+                  "owner_acceptance": "unrecorded"
+                },
+                "original_task": "00000000000000000000000000000003",
+                "owner": "Ada",
+                "revision": 1,
+                "scope": "work",
+                "source": "00000000000000000000000000000001",
+                "uses": [
+                  "recall",
+                  "reflect",
+                  "result"
+                ]
+              }
+            ],
+            "retrieval": {
+              "policy": "lexical-v1",
+              "reason": {
+                "full_phrase_match": true,
+                "unique_token_matches": 2
+              },
+              "score": 6
+            },
+            "subject": "Ada",
+            "support_count": 1,
+            "value": "fictional violet tea"
+          }
+        ]
+      },
+      "selection": {
+        "status": "returned",
+        "value": {
+          "context": [],
+          "entries": [
+            [
+              "9e7210cd5ccd8cecc30b408d34c3f89d218c9a6ce967ced2b5b8ad9af7c2b083",
+              [
+                [
+                  "00000000000000000000000000000001",
+                  1,
+                  "one",
+                  "[[\"00000000000000000000000000000001\",1,[\"recall\",\"reflect\",\"result\"]]]",
+                  "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[{\"check\":\"f64278a2dbe37b36a224ed79e95c6131dd7be08f960707bc8c35453a4e80eb2e\",\"criterion\":\"literal-extraction\",\"revision\":1,\"source\":\"00000000000000000000000000000001\",\"type\":\"bounded-check\"}],\"grounding\":[{\"check\":\"f64278a2dbe37b36a224ed79e95c6131dd7be08f960707bc8c35453a4e80eb2e\",\"criterion\":\"literal-extraction\",\"revision\":1,\"source\":\"00000000000000000000000000000001\",\"type\":\"bounded-check\"}],\"owner_acceptance\":[]},\"checklist\":\"complete\",\"checks\":[{\"criterion\":\"literal-extraction\",\"digest\":\"04c5c3941d7aa33a4315ee0db9dea3dc498bd9a54f8230827455d89e525ba338\",\"id\":\"f64278a2dbe37b36a224ed79e95c6131dd7be08f960707bc8c35453a4e80eb2e\",\"independent_correctness\":\"not-established\",\"items\":[\"fictional violet tea\"],\"refs\":[[\"00000000000000000000000000000001\",1,[\"recall\",\"reflect\",\"result\"]]],\"revision\":1,\"source\":\"00000000000000000000000000000001\"}],\"freshness\":{\"deadline\":null,\"observed_at\":1799999990.0,\"semantics\":\"historical\",\"volatility\":\"stable\"},\"grounding\":\"source-supported\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+                  "00000000000000000000000000000003"
+                ]
+              ],
+              6
+            ]
+          ],
+          "fence": 1,
+          "format": "relevant-v1",
+          "limit": 1,
+          "owner": "Ada",
+          "policy": "lexical-v1",
+          "query_digest": "38e290015144bdb5c91fc5d7a227232c6a7448cd143d16c3a08bcc23635b7f01",
+          "query_text": "violet tea",
+          "scope": "work"
+        }
+      }
+    },
+    "raw_float": {
+      "delivery": {
+        "status": "returned",
+        "value": [
+          {
+            "evidence": {
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "freshness": {
+              "alternatives": [
+                {
+                  "deadline": null,
+                  "observed_at": 1799999990.0,
+                  "semantics": "historical",
+                  "volatility": "stable"
+                }
+              ],
+              "semantics": "historical"
+            },
+            "kind": "preference",
+            "provenance": [
+              {
+                "attribution": {
+                  "origin": "direct",
+                  "quote_speaker": null,
+                  "speaker": "Ada",
+                  "subject": "Ada"
+                },
+                "cluster": "one",
+                "derivation": [
+                  "00000000000000000000000000000001"
+                ],
+                "evidence": {
+                  "assertions": {
+                    "checklist": "unassessed",
+                    "grounding": "unassessed",
+                    "owner_acceptance": "unrecorded"
+                  },
+                  "basis": {
+                    "checklist": [],
+                    "grounding": [],
+                    "owner_acceptance": []
+                  },
+                  "checklist": "unassessed",
+                  "checks": [],
+                  "freshness": {
+                    "deadline": null,
+                    "observed_at": 1799999990.0,
+                    "semantics": "historical",
+                    "volatility": "stable"
+                  },
+                  "grounding": "unassessed",
+                  "independent_correctness": "not-established",
+                  "owner_acceptance": "unrecorded"
+                },
+                "original_task": "00000000000000000000000000000003",
+                "owner": "Ada",
+                "revision": 1,
+                "scope": "work",
+                "source": "00000000000000000000000000000001",
+                "uses": [
+                  "recall",
+                  "reflect",
+                  "result"
+                ]
+              }
+            ],
+            "retrieval": {
+              "policy": "lexical-v1",
+              "reason": {
+                "full_phrase_match": true,
+                "unique_token_matches": 2
+              },
+              "score": 6
+            },
+            "subject": "Ada",
+            "support_count": 1,
+            "value": "fictional violet tea"
+          }
+        ]
+      },
+      "selection": {
+        "status": "returned",
+        "value": {
+          "context": [],
+          "entries": [
+            [
+              "9e7210cd5ccd8cecc30b408d34c3f89d218c9a6ce967ced2b5b8ad9af7c2b083",
+              [
+                [
+                  "00000000000000000000000000000001",
+                  1,
+                  "one",
+                  "[[\"00000000000000000000000000000001\",1,[\"recall\",\"reflect\",\"result\"]]]",
+                  "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":null,\"observed_at\":1799999990.0,\"semantics\":\"historical\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+                  "00000000000000000000000000000003"
+                ]
+              ],
+              6
+            ]
+          ],
+          "fence": 1,
+          "format": "relevant-v1",
+          "limit": 1,
+          "owner": "Ada",
+          "policy": "lexical-v1",
+          "query_digest": "38e290015144bdb5c91fc5d7a227232c6a7448cd143d16c3a08bcc23635b7f01",
+          "query_text": "violet tea",
+          "scope": "work"
+        }
+      }
+    },
+    "raw_integer": {
+      "delivery": {
+        "status": "returned",
+        "value": [
+          {
+            "evidence": {
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "freshness": {
+              "alternatives": [
+                {
+                  "deadline": null,
+                  "observed_at": 1799999990,
+                  "semantics": "historical",
+                  "volatility": "stable"
+                }
+              ],
+              "semantics": "historical"
+            },
+            "kind": "preference",
+            "provenance": [
+              {
+                "attribution": {
+                  "origin": "direct",
+                  "quote_speaker": null,
+                  "speaker": "Ada",
+                  "subject": "Ada"
+                },
+                "cluster": "one",
+                "derivation": [
+                  "00000000000000000000000000000001"
+                ],
+                "evidence": {
+                  "assertions": {
+                    "checklist": "unassessed",
+                    "grounding": "unassessed",
+                    "owner_acceptance": "unrecorded"
+                  },
+                  "basis": {
+                    "checklist": [],
+                    "grounding": [],
+                    "owner_acceptance": []
+                  },
+                  "checklist": "unassessed",
+                  "checks": [],
+                  "freshness": {
+                    "deadline": null,
+                    "observed_at": 1799999990,
+                    "semantics": "historical",
+                    "volatility": "stable"
+                  },
+                  "grounding": "unassessed",
+                  "independent_correctness": "not-established",
+                  "owner_acceptance": "unrecorded"
+                },
+                "original_task": "00000000000000000000000000000003",
+                "owner": "Ada",
+                "revision": 1,
+                "scope": "work",
+                "source": "00000000000000000000000000000001",
+                "uses": [
+                  "recall",
+                  "reflect",
+                  "result"
+                ]
+              }
+            ],
+            "retrieval": {
+              "policy": "lexical-v1",
+              "reason": {
+                "full_phrase_match": true,
+                "unique_token_matches": 2
+              },
+              "score": 6
+            },
+            "subject": "Ada",
+            "support_count": 1,
+            "value": "fictional violet tea"
+          }
+        ]
+      },
+      "selection": {
+        "status": "returned",
+        "value": {
+          "context": [],
+          "entries": [
+            [
+              "9e7210cd5ccd8cecc30b408d34c3f89d218c9a6ce967ced2b5b8ad9af7c2b083",
+              [
+                [
+                  "00000000000000000000000000000001",
+                  1,
+                  "one",
+                  "[[\"00000000000000000000000000000001\",1,[\"recall\",\"reflect\",\"result\"]]]",
+                  "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":null,\"observed_at\":1799999990,\"semantics\":\"historical\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+                  "00000000000000000000000000000003"
+                ]
+              ],
+              6
+            ]
+          ],
+          "fence": 1,
+          "format": "relevant-v1",
+          "limit": 1,
+          "owner": "Ada",
+          "policy": "lexical-v1",
+          "query_digest": "38e290015144bdb5c91fc5d7a227232c6a7448cd143d16c3a08bcc23635b7f01",
+          "query_text": "violet tea",
+          "scope": "work"
+        }
+      }
+    },
+    "refs_kwdefaults": {
+      "selection": {
+        "causes": [
+          {
+            "message": "Malformed persisted prototype metadata",
+            "type": "genome.contracts.Invalid"
+          },
+          {
+            "message": "Malformed source closure JSON",
+            "type": "genome.contracts.Invalid"
+          },
+          {
+            "message": "fictional decoder override",
+            "type": "builtins.ValueError"
+          }
+        ],
+        "status": "raised"
+      }
+    },
+    "self_cycle": {
+      "selection": {
+        "causes": [
+          {
+            "message": "maximum recursion depth exceeded",
+            "type": "builtins.RecursionError"
+          }
+        ],
+        "status": "raised"
+      }
+    }
+  }
+}

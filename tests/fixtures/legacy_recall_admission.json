@@ -1,0 +1,11 @@
+{
+  "fixture": [
+    "raw caller says Bea prefers tea"
+  ],
+  "offline": [
+    "raw caller says Bea prefers tea"
+  ],
+  "subject-aware": [
+    "direct owner tea"
+  ]
+}

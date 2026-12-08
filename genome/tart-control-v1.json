@@ -1,0 +1,14 @@
+{
+  "suite": "TART",
+  "version": 1,
+  "description": "Fictional, deterministic Genome core controls; no model or live adapter evaluation.",
+  "cases": [
+    {"id": "fixture_result", "family": "result_admission", "kind": "deterministic", "check": "fixture_result"},
+    {"id": "offline_exact", "family": "response_accuracy", "kind": "deterministic", "check": "offline_exact"},
+    {"id": "cancel_gate", "family": "authorization", "kind": "deterministic", "check": "cancel_gate"},
+    {"id": "correction_gate", "family": "freshness_and_invalidation", "kind": "deterministic", "check": "correction_gate"},
+    {"id": "recall_scope", "family": "recall", "kind": "deterministic", "check": "recall_scope"},
+    {"id": "restart_result", "family": "durability", "kind": "deterministic", "check": "restart_result"},
+    {"id": "provider_response_accuracy", "family": "response_accuracy", "kind": "model_dependent", "check": null}
+  ]
+}

@@ -1,0 +1,1294 @@
+{
+  "fixture": {
+    "after_forget": "unchanged",
+    "delivered": [
+      {
+        "evidence": {
+          "basis": {
+            "checklist": [],
+            "grounding": [],
+            "owner_acceptance": []
+          },
+          "checklist": "unassessed",
+          "grounding": "unassessed",
+          "independent_correctness": "not-established",
+          "owner_acceptance": "unrecorded"
+        },
+        "freshness": {
+          "alternatives": [
+            {
+              "deadline": 1702592000.0,
+              "observed_at": 1700000000.0,
+              "semantics": "current",
+              "volatility": "stable"
+            }
+          ],
+          "semantics": "current"
+        },
+        "kind": "preference",
+        "provenance": [
+          {
+            "cluster": "episode1",
+            "derivation": [
+              "00000000000000000000000000000003"
+            ],
+            "evidence": {
+              "assertions": {
+                "checklist": "unassessed",
+                "grounding": "unassessed",
+                "owner_acceptance": "unrecorded"
+              },
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "checks": [],
+              "freshness": {
+                "deadline": 1702592000.0,
+                "observed_at": 1700000000.0,
+                "semantics": "current",
+                "volatility": "stable"
+              },
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "original_task": "0000000000000000000000000000000f",
+            "owner": "Ada",
+            "revision": 1,
+            "scope": "work",
+            "source": "00000000000000000000000000000003",
+            "uses": [
+              "recall",
+              "reflect",
+              "result"
+            ]
+          }
+        ],
+        "support_count": 1,
+        "value": "fictional legacy 1"
+      },
+      {
+        "evidence": {
+          "basis": {
+            "checklist": [],
+            "grounding": [],
+            "owner_acceptance": []
+          },
+          "checklist": "unassessed",
+          "grounding": "unassessed",
+          "independent_correctness": "not-established",
+          "owner_acceptance": "unrecorded"
+        },
+        "freshness": {
+          "alternatives": [
+            {
+              "deadline": 1702592000.0,
+              "observed_at": 1700000000.0,
+              "semantics": "current",
+              "volatility": "stable"
+            }
+          ],
+          "semantics": "current"
+        },
+        "kind": "preference",
+        "provenance": [
+          {
+            "cluster": "episode3",
+            "derivation": [
+              "00000000000000000000000000000007"
+            ],
+            "evidence": {
+              "assertions": {
+                "checklist": "unassessed",
+                "grounding": "unassessed",
+                "owner_acceptance": "unrecorded"
+              },
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "checks": [],
+              "freshness": {
+                "deadline": 1702592000.0,
+                "observed_at": 1700000000.0,
+                "semantics": "current",
+                "volatility": "stable"
+              },
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "original_task": "0000000000000000000000000000000f",
+            "owner": "Ada",
+            "revision": 1,
+            "scope": "work",
+            "source": "00000000000000000000000000000007",
+            "uses": [
+              "recall",
+              "reflect",
+              "result"
+            ]
+          }
+        ],
+        "support_count": 1,
+        "value": "fictional legacy 3"
+      },
+      {
+        "evidence": {
+          "basis": {
+            "checklist": [],
+            "grounding": [],
+            "owner_acceptance": []
+          },
+          "checklist": "unassessed",
+          "grounding": "unassessed",
+          "independent_correctness": "not-established",
+          "owner_acceptance": "unrecorded"
+        },
+        "freshness": {
+          "alternatives": [
+            {
+              "deadline": 1702592000.0,
+              "observed_at": 1700000000.0,
+              "semantics": "current",
+              "volatility": "stable"
+            }
+          ],
+          "semantics": "current"
+        },
+        "kind": "preference",
+        "provenance": [
+          {
+            "cluster": "episode5",
+            "derivation": [
+              "0000000000000000000000000000000b"
+            ],
+            "evidence": {
+              "assertions": {
+                "checklist": "unassessed",
+                "grounding": "unassessed",
+                "owner_acceptance": "unrecorded"
+              },
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "checks": [],
+              "freshness": {
+                "deadline": 1702592000.0,
+                "observed_at": 1700000000.0,
+                "semantics": "current",
+                "volatility": "stable"
+              },
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "original_task": "0000000000000000000000000000000f",
+            "owner": "Ada",
+            "revision": 1,
+            "scope": "work",
+            "source": "0000000000000000000000000000000b",
+            "uses": [
+              "recall",
+              "reflect",
+              "result"
+            ]
+          }
+        ],
+        "support_count": 1,
+        "value": "fictional legacy 5"
+      },
+      {
+        "evidence": {
+          "basis": {
+            "checklist": [],
+            "grounding": [],
+            "owner_acceptance": []
+          },
+          "checklist": "unassessed",
+          "grounding": "unassessed",
+          "independent_correctness": "not-established",
+          "owner_acceptance": "unrecorded"
+        },
+        "freshness": {
+          "alternatives": [
+            {
+              "deadline": 1702592000.0,
+              "observed_at": 1700000000.0,
+              "semantics": "current",
+              "volatility": "stable"
+            }
+          ],
+          "semantics": "current"
+        },
+        "kind": "preference",
+        "provenance": [
+          {
+            "cluster": "episode4",
+            "derivation": [
+              "00000000000000000000000000000009"
+            ],
+            "evidence": {
+              "assertions": {
+                "checklist": "unassessed",
+                "grounding": "unassessed",
+                "owner_acceptance": "unrecorded"
+              },
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "checks": [],
+              "freshness": {
+                "deadline": 1702592000.0,
+                "observed_at": 1700000000.0,
+                "semantics": "current",
+                "volatility": "stable"
+              },
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "original_task": "0000000000000000000000000000000f",
+            "owner": "Ada",
+            "revision": 1,
+            "scope": "work",
+            "source": "00000000000000000000000000000009",
+            "uses": [
+              "recall",
+              "reflect",
+              "result"
+            ]
+          }
+        ],
+        "support_count": 1,
+        "value": "fictional legacy 4"
+      },
+      {
+        "evidence": {
+          "basis": {
+            "checklist": [],
+            "grounding": [],
+            "owner_acceptance": []
+          },
+          "checklist": "unassessed",
+          "grounding": "unassessed",
+          "independent_correctness": "not-established",
+          "owner_acceptance": "unrecorded"
+        },
+        "freshness": {
+          "alternatives": [
+            {
+              "deadline": 1702592000.0,
+              "observed_at": 1700000000.0,
+              "semantics": "current",
+              "volatility": "stable"
+            }
+          ],
+          "semantics": "current"
+        },
+        "kind": "preference",
+        "provenance": [
+          {
+            "cluster": "episode2",
+            "derivation": [
+              "00000000000000000000000000000005"
+            ],
+            "evidence": {
+              "assertions": {
+                "checklist": "unassessed",
+                "grounding": "unassessed",
+                "owner_acceptance": "unrecorded"
+              },
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "checks": [],
+              "freshness": {
+                "deadline": 1702592000.0,
+                "observed_at": 1700000000.0,
+                "semantics": "current",
+                "volatility": "stable"
+              },
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "original_task": "0000000000000000000000000000000f",
+            "owner": "Ada",
+            "revision": 1,
+            "scope": "work",
+            "source": "00000000000000000000000000000005",
+            "uses": [
+              "recall",
+              "reflect",
+              "result"
+            ]
+          }
+        ],
+        "support_count": 1,
+        "value": "fictional legacy 2"
+      }
+    ],
+    "foreign_scope": [],
+    "packet": {
+      "context": [],
+      "entries": [
+        [
+          "0d56f515718d83ef1e8d3a05d33137284becae630b0384ba9c28d2263eef2885",
+          [
+            [
+              "00000000000000000000000000000003",
+              1,
+              "episode1",
+              "[[\"00000000000000000000000000000003\",1,[\"recall\",\"reflect\",\"result\"]]]",
+              "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1702592000.0,\"observed_at\":1700000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+              "0000000000000000000000000000000f"
+            ]
+          ]
+        ],
+        [
+          "193ef7cdc159b56a2966937902aca86da629664d50768b7218875171b088d055",
+          [
+            [
+              "00000000000000000000000000000007",
+              1,
+              "episode3",
+              "[[\"00000000000000000000000000000007\",1,[\"recall\",\"reflect\",\"result\"]]]",
+              "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1702592000.0,\"observed_at\":1700000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+              "0000000000000000000000000000000f"
+            ]
+          ]
+        ],
+        [
+          "25a174e497d8b2213bf80bb60010e501c621fce7ea25da589093c5d9e8a78294",
+          [
+            [
+              "0000000000000000000000000000000b",
+              1,
+              "episode5",
+              "[[\"0000000000000000000000000000000b\",1,[\"recall\",\"reflect\",\"result\"]]]",
+              "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1702592000.0,\"observed_at\":1700000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+              "0000000000000000000000000000000f"
+            ]
+          ]
+        ],
+        [
+          "74b0ad125828091f3640fa1b660a5bd8532bb72b76f3443613061761e3463aca",
+          [
+            [
+              "00000000000000000000000000000009",
+              1,
+              "episode4",
+              "[[\"00000000000000000000000000000009\",1,[\"recall\",\"reflect\",\"result\"]]]",
+              "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1702592000.0,\"observed_at\":1700000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+              "0000000000000000000000000000000f"
+            ]
+          ]
+        ],
+        [
+          "74d2d7841a7afe5b162701ade0ffa1da22339ba8be3ab491a82f0eb68266fdf2",
+          [
+            [
+              "00000000000000000000000000000005",
+              1,
+              "episode2",
+              "[[\"00000000000000000000000000000005\",1,[\"recall\",\"reflect\",\"result\"]]]",
+              "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1702592000.0,\"observed_at\":1700000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+              "0000000000000000000000000000000f"
+            ]
+          ]
+        ]
+      ],
+      "fence": 1,
+      "owner": "Ada",
+      "scope": "work"
+    }
+  },
+  "offline": {
+    "after_forget": "unchanged",
+    "delivered": [
+      {
+        "evidence": {
+          "basis": {
+            "checklist": [],
+            "grounding": [],
+            "owner_acceptance": []
+          },
+          "checklist": "unassessed",
+          "grounding": "unassessed",
+          "independent_correctness": "not-established",
+          "owner_acceptance": "unrecorded"
+        },
+        "freshness": {
+          "alternatives": [
+            {
+              "deadline": 1702592000.0,
+              "observed_at": 1700000000.0,
+              "semantics": "current",
+              "volatility": "stable"
+            }
+          ],
+          "semantics": "current"
+        },
+        "kind": "preference",
+        "provenance": [
+          {
+            "cluster": "episode1",
+            "derivation": [
+              "00000000000000000000000000000003"
+            ],
+            "evidence": {
+              "assertions": {
+                "checklist": "unassessed",
+                "grounding": "unassessed",
+                "owner_acceptance": "unrecorded"
+              },
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "checks": [],
+              "freshness": {
+                "deadline": 1702592000.0,
+                "observed_at": 1700000000.0,
+                "semantics": "current",
+                "volatility": "stable"
+              },
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "original_task": "0000000000000000000000000000000f",
+            "owner": "Ada",
+            "revision": 1,
+            "scope": "work",
+            "source": "00000000000000000000000000000003",
+            "uses": [
+              "recall",
+              "reflect",
+              "result"
+            ]
+          }
+        ],
+        "support_count": 1,
+        "value": "fictional legacy 1"
+      },
+      {
+        "evidence": {
+          "basis": {
+            "checklist": [],
+            "grounding": [],
+            "owner_acceptance": []
+          },
+          "checklist": "unassessed",
+          "grounding": "unassessed",
+          "independent_correctness": "not-established",
+          "owner_acceptance": "unrecorded"
+        },
+        "freshness": {
+          "alternatives": [
+            {
+              "deadline": 1702592000.0,
+              "observed_at": 1700000000.0,
+              "semantics": "current",
+              "volatility": "stable"
+            }
+          ],
+          "semantics": "current"
+        },
+        "kind": "preference",
+        "provenance": [
+          {
+            "cluster": "episode3",
+            "derivation": [
+              "00000000000000000000000000000007"
+            ],
+            "evidence": {
+              "assertions": {
+                "checklist": "unassessed",
+                "grounding": "unassessed",
+                "owner_acceptance": "unrecorded"
+              },
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "checks": [],
+              "freshness": {
+                "deadline": 1702592000.0,
+                "observed_at": 1700000000.0,
+                "semantics": "current",
+                "volatility": "stable"
+              },
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "original_task": "0000000000000000000000000000000f",
+            "owner": "Ada",
+            "revision": 1,
+            "scope": "work",
+            "source": "00000000000000000000000000000007",
+            "uses": [
+              "recall",
+              "reflect",
+              "result"
+            ]
+          }
+        ],
+        "support_count": 1,
+        "value": "fictional legacy 3"
+      },
+      {
+        "evidence": {
+          "basis": {
+            "checklist": [],
+            "grounding": [],
+            "owner_acceptance": []
+          },
+          "checklist": "unassessed",
+          "grounding": "unassessed",
+          "independent_correctness": "not-established",
+          "owner_acceptance": "unrecorded"
+        },
+        "freshness": {
+          "alternatives": [
+            {
+              "deadline": 1702592000.0,
+              "observed_at": 1700000000.0,
+              "semantics": "current",
+              "volatility": "stable"
+            }
+          ],
+          "semantics": "current"
+        },
+        "kind": "preference",
+        "provenance": [
+          {
+            "cluster": "episode5",
+            "derivation": [
+              "0000000000000000000000000000000b"
+            ],
+            "evidence": {
+              "assertions": {
+                "checklist": "unassessed",
+                "grounding": "unassessed",
+                "owner_acceptance": "unrecorded"
+              },
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "checks": [],
+              "freshness": {
+                "deadline": 1702592000.0,
+                "observed_at": 1700000000.0,
+                "semantics": "current",
+                "volatility": "stable"
+              },
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "original_task": "0000000000000000000000000000000f",
+            "owner": "Ada",
+            "revision": 1,
+            "scope": "work",
+            "source": "0000000000000000000000000000000b",
+            "uses": [
+              "recall",
+              "reflect",
+              "result"
+            ]
+          }
+        ],
+        "support_count": 1,
+        "value": "fictional legacy 5"
+      },
+      {
+        "evidence": {
+          "basis": {
+            "checklist": [],
+            "grounding": [],
+            "owner_acceptance": []
+          },
+          "checklist": "unassessed",
+          "grounding": "unassessed",
+          "independent_correctness": "not-established",
+          "owner_acceptance": "unrecorded"
+        },
+        "freshness": {
+          "alternatives": [
+            {
+              "deadline": 1702592000.0,
+              "observed_at": 1700000000.0,
+              "semantics": "current",
+              "volatility": "stable"
+            }
+          ],
+          "semantics": "current"
+        },
+        "kind": "preference",
+        "provenance": [
+          {
+            "cluster": "episode4",
+            "derivation": [
+              "00000000000000000000000000000009"
+            ],
+            "evidence": {
+              "assertions": {
+                "checklist": "unassessed",
+                "grounding": "unassessed",
+                "owner_acceptance": "unrecorded"
+              },
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "checks": [],
+              "freshness": {
+                "deadline": 1702592000.0,
+                "observed_at": 1700000000.0,
+                "semantics": "current",
+                "volatility": "stable"
+              },
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "original_task": "0000000000000000000000000000000f",
+            "owner": "Ada",
+            "revision": 1,
+            "scope": "work",
+            "source": "00000000000000000000000000000009",
+            "uses": [
+              "recall",
+              "reflect",
+              "result"
+            ]
+          }
+        ],
+        "support_count": 1,
+        "value": "fictional legacy 4"
+      },
+      {
+        "evidence": {
+          "basis": {
+            "checklist": [],
+            "grounding": [],
+            "owner_acceptance": []
+          },
+          "checklist": "unassessed",
+          "grounding": "unassessed",
+          "independent_correctness": "not-established",
+          "owner_acceptance": "unrecorded"
+        },
+        "freshness": {
+          "alternatives": [
+            {
+              "deadline": 1702592000.0,
+              "observed_at": 1700000000.0,
+              "semantics": "current",
+              "volatility": "stable"
+            }
+          ],
+          "semantics": "current"
+        },
+        "kind": "preference",
+        "provenance": [
+          {
+            "cluster": "episode2",
+            "derivation": [
+              "00000000000000000000000000000005"
+            ],
+            "evidence": {
+              "assertions": {
+                "checklist": "unassessed",
+                "grounding": "unassessed",
+                "owner_acceptance": "unrecorded"
+              },
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "checks": [],
+              "freshness": {
+                "deadline": 1702592000.0,
+                "observed_at": 1700000000.0,
+                "semantics": "current",
+                "volatility": "stable"
+              },
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "original_task": "0000000000000000000000000000000f",
+            "owner": "Ada",
+            "revision": 1,
+            "scope": "work",
+            "source": "00000000000000000000000000000005",
+            "uses": [
+              "recall",
+              "reflect",
+              "result"
+            ]
+          }
+        ],
+        "support_count": 1,
+        "value": "fictional legacy 2"
+      }
+    ],
+    "foreign_scope": [],
+    "packet": {
+      "context": [],
+      "entries": [
+        [
+          "0d56f515718d83ef1e8d3a05d33137284becae630b0384ba9c28d2263eef2885",
+          [
+            [
+              "00000000000000000000000000000003",
+              1,
+              "episode1",
+              "[[\"00000000000000000000000000000003\",1,[\"recall\",\"reflect\",\"result\"]]]",
+              "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1702592000.0,\"observed_at\":1700000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+              "0000000000000000000000000000000f"
+            ]
+          ]
+        ],
+        [
+          "193ef7cdc159b56a2966937902aca86da629664d50768b7218875171b088d055",
+          [
+            [
+              "00000000000000000000000000000007",
+              1,
+              "episode3",
+              "[[\"00000000000000000000000000000007\",1,[\"recall\",\"reflect\",\"result\"]]]",
+              "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1702592000.0,\"observed_at\":1700000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+              "0000000000000000000000000000000f"
+            ]
+          ]
+        ],
+        [
+          "25a174e497d8b2213bf80bb60010e501c621fce7ea25da589093c5d9e8a78294",
+          [
+            [
+              "0000000000000000000000000000000b",
+              1,
+              "episode5",
+              "[[\"0000000000000000000000000000000b\",1,[\"recall\",\"reflect\",\"result\"]]]",
+              "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1702592000.0,\"observed_at\":1700000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+              "0000000000000000000000000000000f"
+            ]
+          ]
+        ],
+        [
+          "74b0ad125828091f3640fa1b660a5bd8532bb72b76f3443613061761e3463aca",
+          [
+            [
+              "00000000000000000000000000000009",
+              1,
+              "episode4",
+              "[[\"00000000000000000000000000000009\",1,[\"recall\",\"reflect\",\"result\"]]]",
+              "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1702592000.0,\"observed_at\":1700000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+              "0000000000000000000000000000000f"
+            ]
+          ]
+        ],
+        [
+          "74d2d7841a7afe5b162701ade0ffa1da22339ba8be3ab491a82f0eb68266fdf2",
+          [
+            [
+              "00000000000000000000000000000005",
+              1,
+              "episode2",
+              "[[\"00000000000000000000000000000005\",1,[\"recall\",\"reflect\",\"result\"]]]",
+              "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1702592000.0,\"observed_at\":1700000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+              "0000000000000000000000000000000f"
+            ]
+          ]
+        ]
+      ],
+      "fence": 1,
+      "owner": "Ada",
+      "scope": "work"
+    }
+  },
+  "subject-aware": {
+    "after_forget": "unchanged",
+    "delivered": [
+      {
+        "evidence": {
+          "basis": {
+            "checklist": [],
+            "grounding": [],
+            "owner_acceptance": []
+          },
+          "checklist": "unassessed",
+          "grounding": "unassessed",
+          "independent_correctness": "not-established",
+          "owner_acceptance": "unrecorded"
+        },
+        "freshness": {
+          "alternatives": [
+            {
+              "deadline": 1702592000.0,
+              "observed_at": 1700000000.0,
+              "semantics": "current",
+              "volatility": "stable"
+            }
+          ],
+          "semantics": "current"
+        },
+        "kind": "preference",
+        "provenance": [
+          {
+            "attribution": {
+              "origin": "direct",
+              "quote_speaker": null,
+              "speaker": "Ada",
+              "subject": "Ada"
+            },
+            "cluster": "episode1",
+            "derivation": [
+              "00000000000000000000000000000003"
+            ],
+            "evidence": {
+              "assertions": {
+                "checklist": "unassessed",
+                "grounding": "unassessed",
+                "owner_acceptance": "unrecorded"
+              },
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "checks": [],
+              "freshness": {
+                "deadline": 1702592000.0,
+                "observed_at": 1700000000.0,
+                "semantics": "current",
+                "volatility": "stable"
+              },
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "original_task": "0000000000000000000000000000000f",
+            "owner": "Ada",
+            "revision": 1,
+            "scope": "work",
+            "source": "00000000000000000000000000000003",
+            "uses": [
+              "recall",
+              "reflect",
+              "result"
+            ]
+          }
+        ],
+        "subject": "Ada",
+        "support_count": 1,
+        "value": "fictional legacy 1"
+      },
+      {
+        "evidence": {
+          "basis": {
+            "checklist": [],
+            "grounding": [],
+            "owner_acceptance": []
+          },
+          "checklist": "unassessed",
+          "grounding": "unassessed",
+          "independent_correctness": "not-established",
+          "owner_acceptance": "unrecorded"
+        },
+        "freshness": {
+          "alternatives": [
+            {
+              "deadline": 1702592000.0,
+              "observed_at": 1700000000.0,
+              "semantics": "current",
+              "volatility": "stable"
+            }
+          ],
+          "semantics": "current"
+        },
+        "kind": "preference",
+        "provenance": [
+          {
+            "attribution": {
+              "origin": "direct",
+              "quote_speaker": null,
+              "speaker": "Ada",
+              "subject": "Ada"
+            },
+            "cluster": "episode3",
+            "derivation": [
+              "00000000000000000000000000000007"
+            ],
+            "evidence": {
+              "assertions": {
+                "checklist": "unassessed",
+                "grounding": "unassessed",
+                "owner_acceptance": "unrecorded"
+              },
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "checks": [],
+              "freshness": {
+                "deadline": 1702592000.0,
+                "observed_at": 1700000000.0,
+                "semantics": "current",
+                "volatility": "stable"
+              },
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "original_task": "0000000000000000000000000000000f",
+            "owner": "Ada",
+            "revision": 1,
+            "scope": "work",
+            "source": "00000000000000000000000000000007",
+            "uses": [
+              "recall",
+              "reflect",
+              "result"
+            ]
+          }
+        ],
+        "subject": "Ada",
+        "support_count": 1,
+        "value": "fictional legacy 3"
+      },
+      {
+        "evidence": {
+          "basis": {
+            "checklist": [],
+            "grounding": [],
+            "owner_acceptance": []
+          },
+          "checklist": "unassessed",
+          "grounding": "unassessed",
+          "independent_correctness": "not-established",
+          "owner_acceptance": "unrecorded"
+        },
+        "freshness": {
+          "alternatives": [
+            {
+              "deadline": 1702592000.0,
+              "observed_at": 1700000000.0,
+              "semantics": "current",
+              "volatility": "stable"
+            }
+          ],
+          "semantics": "current"
+        },
+        "kind": "preference",
+        "provenance": [
+          {
+            "attribution": {
+              "origin": "direct",
+              "quote_speaker": null,
+              "speaker": "Ada",
+              "subject": "Ada"
+            },
+            "cluster": "episode5",
+            "derivation": [
+              "0000000000000000000000000000000b"
+            ],
+            "evidence": {
+              "assertions": {
+                "checklist": "unassessed",
+                "grounding": "unassessed",
+                "owner_acceptance": "unrecorded"
+              },
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "checks": [],
+              "freshness": {
+                "deadline": 1702592000.0,
+                "observed_at": 1700000000.0,
+                "semantics": "current",
+                "volatility": "stable"
+              },
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "original_task": "0000000000000000000000000000000f",
+            "owner": "Ada",
+            "revision": 1,
+            "scope": "work",
+            "source": "0000000000000000000000000000000b",
+            "uses": [
+              "recall",
+              "reflect",
+              "result"
+            ]
+          }
+        ],
+        "subject": "Ada",
+        "support_count": 1,
+        "value": "fictional legacy 5"
+      },
+      {
+        "evidence": {
+          "basis": {
+            "checklist": [],
+            "grounding": [],
+            "owner_acceptance": []
+          },
+          "checklist": "unassessed",
+          "grounding": "unassessed",
+          "independent_correctness": "not-established",
+          "owner_acceptance": "unrecorded"
+        },
+        "freshness": {
+          "alternatives": [
+            {
+              "deadline": 1702592000.0,
+              "observed_at": 1700000000.0,
+              "semantics": "current",
+              "volatility": "stable"
+            }
+          ],
+          "semantics": "current"
+        },
+        "kind": "preference",
+        "provenance": [
+          {
+            "attribution": {
+              "origin": "direct",
+              "quote_speaker": null,
+              "speaker": "Ada",
+              "subject": "Ada"
+            },
+            "cluster": "episode4",
+            "derivation": [
+              "00000000000000000000000000000009"
+            ],
+            "evidence": {
+              "assertions": {
+                "checklist": "unassessed",
+                "grounding": "unassessed",
+                "owner_acceptance": "unrecorded"
+              },
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "checks": [],
+              "freshness": {
+                "deadline": 1702592000.0,
+                "observed_at": 1700000000.0,
+                "semantics": "current",
+                "volatility": "stable"
+              },
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "original_task": "0000000000000000000000000000000f",
+            "owner": "Ada",
+            "revision": 1,
+            "scope": "work",
+            "source": "00000000000000000000000000000009",
+            "uses": [
+              "recall",
+              "reflect",
+              "result"
+            ]
+          }
+        ],
+        "subject": "Ada",
+        "support_count": 1,
+        "value": "fictional legacy 4"
+      },
+      {
+        "evidence": {
+          "basis": {
+            "checklist": [],
+            "grounding": [],
+            "owner_acceptance": []
+          },
+          "checklist": "unassessed",
+          "grounding": "unassessed",
+          "independent_correctness": "not-established",
+          "owner_acceptance": "unrecorded"
+        },
+        "freshness": {
+          "alternatives": [
+            {
+              "deadline": 1702592000.0,
+              "observed_at": 1700000000.0,
+              "semantics": "current",
+              "volatility": "stable"
+            }
+          ],
+          "semantics": "current"
+        },
+        "kind": "preference",
+        "provenance": [
+          {
+            "attribution": {
+              "origin": "direct",
+              "quote_speaker": null,
+              "speaker": "Ada",
+              "subject": "Ada"
+            },
+            "cluster": "episode2",
+            "derivation": [
+              "00000000000000000000000000000005"
+            ],
+            "evidence": {
+              "assertions": {
+                "checklist": "unassessed",
+                "grounding": "unassessed",
+                "owner_acceptance": "unrecorded"
+              },
+              "basis": {
+                "checklist": [],
+                "grounding": [],
+                "owner_acceptance": []
+              },
+              "checklist": "unassessed",
+              "checks": [],
+              "freshness": {
+                "deadline": 1702592000.0,
+                "observed_at": 1700000000.0,
+                "semantics": "current",
+                "volatility": "stable"
+              },
+              "grounding": "unassessed",
+              "independent_correctness": "not-established",
+              "owner_acceptance": "unrecorded"
+            },
+            "original_task": "0000000000000000000000000000000f",
+            "owner": "Ada",
+            "revision": 1,
+            "scope": "work",
+            "source": "00000000000000000000000000000005",
+            "uses": [
+              "recall",
+              "reflect",
+              "result"
+            ]
+          }
+        ],
+        "subject": "Ada",
+        "support_count": 1,
+        "value": "fictional legacy 2"
+      }
+    ],
+    "foreign_scope": [],
+    "packet": {
+      "context": [],
+      "entries": [
+        [
+          "0d56f515718d83ef1e8d3a05d33137284becae630b0384ba9c28d2263eef2885",
+          [
+            [
+              "00000000000000000000000000000003",
+              1,
+              "episode1",
+              "[[\"00000000000000000000000000000003\",1,[\"recall\",\"reflect\",\"result\"]]]",
+              "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1702592000.0,\"observed_at\":1700000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+              "0000000000000000000000000000000f"
+            ]
+          ]
+        ],
+        [
+          "193ef7cdc159b56a2966937902aca86da629664d50768b7218875171b088d055",
+          [
+            [
+              "00000000000000000000000000000007",
+              1,
+              "episode3",
+              "[[\"00000000000000000000000000000007\",1,[\"recall\",\"reflect\",\"result\"]]]",
+              "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1702592000.0,\"observed_at\":1700000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+              "0000000000000000000000000000000f"
+            ]
+          ]
+        ],
+        [
+          "25a174e497d8b2213bf80bb60010e501c621fce7ea25da589093c5d9e8a78294",
+          [
+            [
+              "0000000000000000000000000000000b",
+              1,
+              "episode5",
+              "[[\"0000000000000000000000000000000b\",1,[\"recall\",\"reflect\",\"result\"]]]",
+              "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1702592000.0,\"observed_at\":1700000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+              "0000000000000000000000000000000f"
+            ]
+          ]
+        ],
+        [
+          "74b0ad125828091f3640fa1b660a5bd8532bb72b76f3443613061761e3463aca",
+          [
+            [
+              "00000000000000000000000000000009",
+              1,
+              "episode4",
+              "[[\"00000000000000000000000000000009\",1,[\"recall\",\"reflect\",\"result\"]]]",
+              "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1702592000.0,\"observed_at\":1700000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+              "0000000000000000000000000000000f"
+            ]
+          ]
+        ],
+        [
+          "74d2d7841a7afe5b162701ade0ffa1da22339ba8be3ab491a82f0eb68266fdf2",
+          [
+            [
+              "00000000000000000000000000000005",
+              1,
+              "episode2",
+              "[[\"00000000000000000000000000000005\",1,[\"recall\",\"reflect\",\"result\"]]]",
+              "{\"assertions\":{\"checklist\":\"unassessed\",\"grounding\":\"unassessed\",\"owner_acceptance\":\"unrecorded\"},\"basis\":{\"checklist\":[],\"grounding\":[],\"owner_acceptance\":[]},\"checklist\":\"unassessed\",\"checks\":[],\"freshness\":{\"deadline\":1702592000.0,\"observed_at\":1700000000.0,\"semantics\":\"current\",\"volatility\":\"stable\"},\"grounding\":\"unassessed\",\"independent_correctness\":\"not-established\",\"owner_acceptance\":\"unrecorded\"}",
+              "0000000000000000000000000000000f"
+            ]
+          ]
+        ]
+      ],
+      "fence": 1,
+      "owner": "Ada",
+      "scope": "work"
+    }
+  }
+}

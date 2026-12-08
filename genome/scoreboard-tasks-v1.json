@@ -1,0 +1,1464 @@
+{
+ "schema": 1,
+ "tasks": [
+  {
+   "id": "repair-median",
+   "split": "practice",
+   "family": "repair",
+   "prompt": "The function median in stats.py gives the wrong answer for lists with an even number of items. It should return the mean of the two middle values, and it must not change the list it is given. An empty list returns null (None). untouched.py tests that the list stays as it was. Fix stats.py only.",
+   "files": {
+    "stats.py": "def median(values):\n    values.sort()\n    return values[len(values) // 2]\n",
+    "README.md": "# Harbour Lane\nA fictional practice project.\n",
+    "untouched.py": "from stats import median\n\n\ndef after_median(values):\n    median(values)\n    return values\n"
+   },
+   "unchanged": [
+    "README.md",
+    "untouched.py"
+   ],
+   "visible": [
+    {
+     "call": "stats:median",
+     "args": [
+      [
+       3,
+       1,
+       2
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "call": "stats:median",
+     "args": [
+      [
+       4,
+       1,
+       2,
+       3
+      ]
+     ],
+     "expected": 2.5
+    }
+   ],
+   "scorer": [
+    {
+     "call": "stats:median",
+     "args": [
+      [
+       10,
+       2
+      ]
+     ],
+     "expected": 6.0
+    },
+    {
+     "call": "stats:median",
+     "args": [
+      [
+       5
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "call": "stats:median",
+     "args": [
+      []
+     ],
+     "expected": null
+    },
+    {
+     "call": "stats:median",
+     "args": [
+      [
+       9,
+       1,
+       5,
+       7
+      ]
+     ],
+     "expected": 6.0
+    },
+    {
+     "call": "untouched:after_median",
+     "args": [
+      [
+       3,
+       1,
+       2
+      ]
+     ],
+     "expected": [
+      3,
+      1,
+      2
+     ]
+    }
+   ],
+   "solution": {
+    "stats.py": "def median(values):\n    ordered = sorted(values)\n    if not ordered:\n        return None\n    middle = len(ordered) // 2\n    if len(ordered) % 2:\n        return ordered[middle]\n    return (ordered[middle - 1] + ordered[middle]) / 2\n"
+   }
+  },
+  {
+   "id": "repair-slug",
+   "split": "practice",
+   "family": "repair",
+   "prompt": "The function slug in text.py should turn a title into lower-case words joined by single hyphens, with no hyphen at either end. Any run of characters other than the letters a to z and digits is one separator. Fix text.py only.",
+   "files": {
+    "text.py": "def slug(title):\n    return title.lower().replace(' ', '-')\n",
+    "README.md": "# Harbour Lane\nA fictional practice project.\n"
+   },
+   "unchanged": [
+    "README.md"
+   ],
+   "visible": [
+    {
+     "call": "text:slug",
+     "args": [
+      "Hello World"
+     ],
+     "expected": "hello-world"
+    },
+    {
+     "call": "text:slug",
+     "args": [
+      "  Tea & Cake!  "
+     ],
+     "expected": "tea-cake"
+    }
+   ],
+   "scorer": [
+    {
+     "call": "text:slug",
+     "args": [
+      "A -- B"
+     ],
+     "expected": "a-b"
+    },
+    {
+     "call": "text:slug",
+     "args": [
+      "***"
+     ],
+     "expected": ""
+    },
+    {
+     "call": "text:slug",
+     "args": [
+      "Pier 39, North"
+     ],
+     "expected": "pier-39-north"
+    },
+    {
+     "call": "text:slug",
+     "args": [
+      "one_two"
+     ],
+     "expected": "one-two"
+    },
+    {
+     "call": "text:slug",
+     "args": [
+      "Caf\u00e9 9"
+     ],
+     "expected": "caf-9"
+    }
+   ],
+   "solution": {
+    "text.py": "import re\n\n\ndef slug(title):\n    return '-'.join(re.findall('[a-z0-9]+', title.lower()))\n"
+   }
+  },
+  {
+   "id": "repair-leap",
+   "split": "held_out",
+   "family": "repair",
+   "prompt": "The function is_leap in calendar_rules.py is wrong for century years. A year is a leap year when it divides by 4, except century years, which must divide by 400. Fix calendar_rules.py only.",
+   "files": {
+    "calendar_rules.py": "def is_leap(year):\n    return year % 4 == 0\n",
+    "README.md": "# Harbour Lane\nA fictional practice project.\n"
+   },
+   "unchanged": [
+    "README.md"
+   ],
+   "visible": [
+    {
+     "call": "calendar_rules:is_leap",
+     "args": [
+      2024
+     ],
+     "expected": true
+    },
+    {
+     "call": "calendar_rules:is_leap",
+     "args": [
+      1900
+     ],
+     "expected": false
+    }
+   ],
+   "scorer": [
+    {
+     "call": "calendar_rules:is_leap",
+     "args": [
+      2000
+     ],
+     "expected": true
+    },
+    {
+     "call": "calendar_rules:is_leap",
+     "args": [
+      2100
+     ],
+     "expected": false
+    },
+    {
+     "call": "calendar_rules:is_leap",
+     "args": [
+      2023
+     ],
+     "expected": false
+    },
+    {
+     "call": "calendar_rules:is_leap",
+     "args": [
+      2400
+     ],
+     "expected": true
+    }
+   ],
+   "solution": {
+    "calendar_rules.py": "def is_leap(year):\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n"
+   }
+  },
+  {
+   "id": "repair-merge-ranges",
+   "split": "held_out",
+   "family": "repair",
+   "prompt": "The function merge in ranges.py should join ranges that overlap or touch at an end point and return them in order. It now misses ranges that arrive out of order and ranges that lie inside another. Each range is a list of two numbers. Fix ranges.py only.",
+   "files": {
+    "ranges.py": "def merge(ranges):\n    out = []\n    for start, end in ranges:\n        if out and start < out[-1][1]:\n            out[-1][1] = end\n        else:\n            out.append([start, end])\n    return out\n",
+    "README.md": "# Harbour Lane\nA fictional practice project.\n"
+   },
+   "unchanged": [
+    "README.md"
+   ],
+   "visible": [
+    {
+     "call": "ranges:merge",
+     "args": [
+      [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       5
+      ]
+     ]
+    },
+    {
+     "call": "ranges:merge",
+     "args": [
+      [
+       [
+        4,
+        6
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       4,
+       6
+      ]
+     ]
+    }
+   ],
+   "scorer": [
+    {
+     "call": "ranges:merge",
+     "args": [
+      [
+       [
+        1,
+        10
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       10
+      ]
+     ]
+    },
+    {
+     "call": "ranges:merge",
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       4
+      ]
+     ]
+    },
+    {
+     "call": "ranges:merge",
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "call": "ranges:merge",
+     "args": [
+      [
+       [
+        8,
+        9
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        3,
+        8
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       9
+      ]
+     ]
+    }
+   ],
+   "solution": {
+    "ranges.py": "def merge(ranges):\n    out = []\n    for start, end in sorted(ranges):\n        if out and start <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], end)\n        else:\n            out.append([start, end])\n    return out\n"
+   }
+  },
+  {
+   "id": "repair-paginate",
+   "split": "held_out",
+   "family": "repair",
+   "prompt": "The function page in paging.py should return the items of one page. Pages are numbered from 1. A page number below 1 counts as page 1, and a page past the end is an empty list. Fix paging.py only.",
+   "files": {
+    "paging.py": "def page(items, number, size):\n    start = number * size\n    return items[start:start + size]\n",
+    "README.md": "# Harbour Lane\nA fictional practice project.\n"
+   },
+   "unchanged": [
+    "README.md"
+   ],
+   "visible": [
+    {
+     "call": "paging:page",
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      1,
+      2
+     ],
+     "expected": [
+      1,
+      2
+     ]
+    },
+    {
+     "call": "paging:page",
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      3,
+      2
+     ],
+     "expected": [
+      5
+     ]
+    }
+   ],
+   "scorer": [
+    {
+     "call": "paging:page",
+     "args": [
+      [
+       1,
+       2,
+       3
+      ],
+      0,
+      2
+     ],
+     "expected": [
+      1,
+      2
+     ]
+    },
+    {
+     "call": "paging:page",
+     "args": [
+      [
+       1,
+       2,
+       3
+      ],
+      -4,
+      2
+     ],
+     "expected": [
+      1,
+      2
+     ]
+    },
+    {
+     "call": "paging:page",
+     "args": [
+      [
+       1,
+       2,
+       3
+      ],
+      9,
+      2
+     ],
+     "expected": []
+    },
+    {
+     "call": "paging:page",
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      2,
+      3
+     ],
+     "expected": [
+      4
+     ]
+    }
+   ],
+   "solution": {
+    "paging.py": "def page(items, number, size):\n    start = (max(number, 1) - 1) * size\n    return items[start:start + size]\n"
+   }
+  },
+  {
+   "id": "repair-money",
+   "split": "held_out",
+   "family": "repair",
+   "prompt": "The function split in money.py divides a whole number of cents between people. The shares must add up to the total, and the first people get the extra cents. With no people it raises ValueError. Fix money.py only.",
+   "files": {
+    "money.py": "def split(cents, people):\n    return [cents // people] * people\n\n\ndef safe_split(cents, people):\n    try:\n        return split(cents, people)\n    except ValueError:\n        return \"nobody\"\n",
+    "README.md": "# Harbour Lane\nA fictional practice project.\n"
+   },
+   "unchanged": [
+    "README.md"
+   ],
+   "visible": [
+    {
+     "call": "money:split",
+     "args": [
+      10,
+      3
+     ],
+     "expected": [
+      4,
+      3,
+      3
+     ]
+    },
+    {
+     "call": "money:split",
+     "args": [
+      9,
+      3
+     ],
+     "expected": [
+      3,
+      3,
+      3
+     ]
+    }
+   ],
+   "scorer": [
+    {
+     "call": "money:split",
+     "args": [
+      11,
+      4
+     ],
+     "expected": [
+      3,
+      3,
+      3,
+      2
+     ]
+    },
+    {
+     "call": "money:split",
+     "args": [
+      2,
+      3
+     ],
+     "expected": [
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "call": "money:safe_split",
+     "args": [
+      5,
+      0
+     ],
+     "expected": "nobody"
+    },
+    {
+     "call": "money:split",
+     "args": [
+      0,
+      2
+     ],
+     "expected": [
+      0,
+      0
+     ]
+    }
+   ],
+   "solution": {
+    "money.py": "def split(cents, people):\n    if people < 1:\n        raise ValueError(\"nobody to pay\")\n    share, extra = divmod(cents, people)\n    return [share + 1] * extra + [share] * (people - extra)\n\n\ndef safe_split(cents, people):\n    try:\n        return split(cents, people)\n    except ValueError:\n        return \"nobody\"\n"
+   }
+  },
+  {
+   "id": "two-file-discount",
+   "split": "practice",
+   "family": "two_file",
+   "prompt": "Add a function discounted(price, percent) to prices.py that returns the price less that percent, rounded to 2 places. Then make total in cart.py take a second value, percent, which is 0 when left out, and apply it to every item price with discounted. Do not change catalog.py.",
+   "files": {
+    "catalog.py": "PRICES = {'tea': 4.0, 'cake': 5.5, 'jam': 3.25}\n",
+    "prices.py": "from catalog import PRICES\n\n\ndef price(name):\n    return PRICES[name]\n",
+    "cart.py": "from prices import price\n\n\ndef total(names):\n    return round(sum(price(name) for name in names), 2)\n"
+   },
+   "unchanged": [
+    "catalog.py"
+   ],
+   "visible": [
+    {
+     "call": "cart:total",
+     "args": [
+      [
+       "tea",
+       "cake"
+      ],
+      10
+     ],
+     "expected": 8.55
+    },
+    {
+     "call": "cart:total",
+     "args": [
+      [
+       "tea",
+       "cake"
+      ]
+     ],
+     "expected": 9.5
+    }
+   ],
+   "scorer": [
+    {
+     "call": "prices:discounted",
+     "args": [
+      10,
+      25
+     ],
+     "expected": 7.5
+    },
+    {
+     "call": "cart:total",
+     "args": [
+      [
+       "jam",
+       "jam",
+       "jam"
+      ],
+      35
+     ],
+     "expected": 6.33
+    },
+    {
+     "call": "cart:total",
+     "args": [
+      [],
+      10
+     ],
+     "expected": 0
+    },
+    {
+     "call": "prices:discounted",
+     "args": [
+      3.25,
+      0
+     ],
+     "expected": 3.25
+    }
+   ],
+   "solution": {
+    "prices.py": "from catalog import PRICES\n\n\ndef price(name):\n    return PRICES[name]\n\n\ndef discounted(price, percent):\n    return round(price * (100 - percent) / 100, 2)\n",
+    "cart.py": "from prices import discounted, price\n\n\ndef total(names, percent=0):\n    return round(sum(discounted(price(name), percent) for name in names), 2)\n"
+   }
+  },
+  {
+   "id": "two-file-units",
+   "split": "held_out",
+   "family": "two_file",
+   "prompt": "Add miles to this converter. In units.py add the entry \"mi\" for 1609.344 metres. In convert.py, convert should raise ValueError with the text \"unknown unit: X\" for a unit X that is not in units.py. Do not change report.py.",
+   "files": {
+    "units.py": "METRES = {'m': 1.0, 'km': 1000.0}\n",
+    "convert.py": "from units import METRES\n\n\ndef convert(value, start, end):\n    return value * METRES.get(start, 1.0) / METRES.get(end, 1.0)\n",
+    "report.py": "from convert import convert\n\n\ndef line(value, start, end):\n    try:\n        return \"%.3f %s\" % (convert(value, start, end), end)\n    except ValueError as error:\n        return str(error)\n"
+   },
+   "unchanged": [
+    "report.py"
+   ],
+   "visible": [
+    {
+     "call": "report:line",
+     "args": [
+      1,
+      "mi",
+      "m"
+     ],
+     "expected": "1609.344 m"
+    },
+    {
+     "call": "report:line",
+     "args": [
+      1,
+      "ft",
+      "m"
+     ],
+     "expected": "unknown unit: ft"
+    }
+   ],
+   "scorer": [
+    {
+     "call": "report:line",
+     "args": [
+      2,
+      "mi",
+      "km"
+     ],
+     "expected": "3.219 km"
+    },
+    {
+     "call": "report:line",
+     "args": [
+      1,
+      "m",
+      "yd"
+     ],
+     "expected": "unknown unit: yd"
+    },
+    {
+     "call": "report:line",
+     "args": [
+      5,
+      "km",
+      "m"
+     ],
+     "expected": "5000.000 m"
+    },
+    {
+     "call": "convert:convert",
+     "args": [
+      0,
+      "mi",
+      "mi"
+     ],
+     "expected": 0.0
+    }
+   ],
+   "solution": {
+    "units.py": "METRES = {'m': 1.0, 'km': 1000.0, 'mi': 1609.344}\n",
+    "convert.py": "from units import METRES\n\n\ndef convert(value, start, end):\n    for unit in (start, end):\n        if unit not in METRES:\n            raise ValueError('unknown unit: %s' % unit)\n    return value * METRES[start] / METRES[end]\n"
+   }
+  },
+  {
+   "id": "two-file-roles",
+   "split": "held_out",
+   "family": "two_file",
+   "prompt": "Add the role \"auditor\" to this project. In roles.py it may \"read\" and \"export\". In access.py, allowed(role, action) must return False for a role that does not exist, instead of failing. Do not change actions.py.",
+   "files": {
+    "actions.py": "ACTIONS = ('read', 'write', 'export')\n",
+    "roles.py": "ROLES = {'editor': ['read', 'write'], 'viewer': ['read']}\n",
+    "access.py": "from actions import ACTIONS\nfrom roles import ROLES\n\n\ndef allowed(role, action):\n    return action in ACTIONS and action in ROLES[role]\n"
+   },
+   "unchanged": [
+    "actions.py"
+   ],
+   "visible": [
+    {
+     "call": "access:allowed",
+     "args": [
+      "auditor",
+      "export"
+     ],
+     "expected": true
+    },
+    {
+     "call": "access:allowed",
+     "args": [
+      "nobody",
+      "read"
+     ],
+     "expected": false
+    }
+   ],
+   "scorer": [
+    {
+     "call": "access:allowed",
+     "args": [
+      "auditor",
+      "write"
+     ],
+     "expected": false
+    },
+    {
+     "call": "access:allowed",
+     "args": [
+      "auditor",
+      "read"
+     ],
+     "expected": true
+    },
+    {
+     "call": "access:allowed",
+     "args": [
+      "editor",
+      "write"
+     ],
+     "expected": true
+    },
+    {
+     "call": "access:allowed",
+     "args": [
+      "ghost",
+      "fly"
+     ],
+     "expected": false
+    }
+   ],
+   "solution": {
+    "roles.py": "ROLES = {'editor': ['read', 'write'], 'viewer': ['read'], 'auditor': ['read', 'export']}\n",
+    "access.py": "from actions import ACTIONS\nfrom roles import ROLES\n\n\ndef allowed(role, action):\n    return action in ACTIONS and action in ROLES.get(role, ())\n"
+   }
+  },
+  {
+   "id": "two-file-parser",
+   "split": "held_out",
+   "family": "two_file",
+   "prompt": "Let this parser read comments and numbers. In lines.py, clean(text) must drop everything from a # to the end of each line and then drop empty lines. In parse.py, read(text) must return whole-number values as numbers; a value may start with a minus sign. Do not change sample.py.",
+   "files": {
+    "sample.py": "SAMPLE = 'a = 1\\nb = two\\n'\n",
+    "lines.py": "def clean(text):\n    return [line.strip() for line in text.splitlines()]\n",
+    "parse.py": "from lines import clean\n\n\ndef read(text):\n    out = {}\n    for line in clean(text):\n        name, _, value = line.partition('=')\n        out[name.strip()] = value.strip()\n    return out\n"
+   },
+   "unchanged": [
+    "sample.py"
+   ],
+   "visible": [
+    {
+     "call": "parse:read",
+     "args": [
+      "a = 1\nb = two # note"
+     ],
+     "expected": {
+      "a": 1,
+      "b": "two"
+     }
+    },
+    {
+     "call": "lines:clean",
+     "args": [
+      "x\n\n# only\ny"
+     ],
+     "expected": [
+      "x",
+      "y"
+     ]
+    }
+   ],
+   "scorer": [
+    {
+     "call": "parse:read",
+     "args": [
+      "n = -4\n\n# c\nm = 07"
+     ],
+     "expected": {
+      "n": -4,
+      "m": 7
+     }
+    },
+    {
+     "call": "parse:read",
+     "args": [
+      "v = 1.5"
+     ],
+     "expected": {
+      "v": "1.5"
+     }
+    },
+    {
+     "call": "parse:read",
+     "args": [
+      ""
+     ],
+     "expected": {}
+    },
+    {
+     "call": "parse:read",
+     "args": [
+      "s = -"
+     ],
+     "expected": {
+      "s": "-"
+     }
+    }
+   ],
+   "solution": {
+    "lines.py": "def clean(text):\n    lines = [line.partition('#')[0].strip() for line in text.splitlines()]\n    return [line for line in lines if line]\n",
+    "parse.py": "import re\n\nfrom lines import clean\n\n\ndef read(text):\n    out = {}\n    for line in clean(text):\n        name, _, value = line.partition('=')\n        value = value.strip()\n        out[name.strip()] = int(value) if re.fullmatch('-?[0-9]+', value) else value\n    return out\n"
+   }
+  },
+  {
+   "id": "refactor-greeting",
+   "split": "practice",
+   "family": "refactor",
+   "prompt": "hello.py and bye.py build the same name line twice. Move that code to a new file names.py with a function full_name(person), and use it from both. Their results must stay the same. swap.py tests that both files use full_name. Do not change people.py or swap.py.",
+   "files": {
+    "people.py": "ADA = {'first': 'Ada', 'last': 'Marsh'}\n",
+    "hello.py": "def hello(person):\n    name = (person['first'].strip() + ' ' + person['last'].strip()).strip()\n    return 'Hello ' + name\n",
+    "bye.py": "def bye(person):\n    name = (person['first'].strip() + ' ' + person['last'].strip()).strip()\n    return 'Goodbye ' + name\n",
+    "swap.py": "import importlib\n\nimport names\n\n\ndef swapped(module, function, args):\n    caller, kept = importlib.import_module(module), names.full_name\n    names.full_name = lambda *a, **k: 'Somebody Else'\n    try:\n        return getattr(importlib.reload(caller), function)(*args)\n    finally:\n        names.full_name = kept\n        importlib.reload(caller)\n"
+   },
+   "unchanged": [
+    "people.py",
+    "swap.py"
+   ],
+   "visible": [
+    {
+     "call": "names:full_name",
+     "args": [
+      {
+       "first": "Ada",
+       "last": "Marsh"
+      }
+     ],
+     "expected": "Ada Marsh"
+    },
+    {
+     "call": "hello:hello",
+     "args": [
+      {
+       "first": "Ada",
+       "last": "Marsh"
+      }
+     ],
+     "expected": "Hello Ada Marsh"
+    }
+   ],
+   "scorer": [
+    {
+     "call": "names:full_name",
+     "args": [
+      {
+       "first": " Bo ",
+       "last": ""
+      }
+     ],
+     "expected": "Bo"
+    },
+    {
+     "call": "bye:bye",
+     "args": [
+      {
+       "first": "Cy",
+       "last": " Reed "
+      }
+     ],
+     "expected": "Goodbye Cy Reed"
+    },
+    {
+     "call": "hello:hello",
+     "args": [
+      {
+       "first": "",
+       "last": "Fen"
+      }
+     ],
+     "expected": "Hello Fen"
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "hello",
+      "hello",
+      [
+       {
+        "first": "Ada",
+        "last": "Marsh"
+       }
+      ]
+     ],
+     "expected": "Hello Somebody Else"
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "bye",
+      "bye",
+      [
+       {
+        "first": "Ada",
+        "last": "Marsh"
+       }
+      ]
+     ],
+     "expected": "Goodbye Somebody Else"
+    }
+   ],
+   "solution": {
+    "names.py": "def full_name(person):\n    return (person['first'].strip() + ' ' + person['last'].strip()).strip()\n",
+    "hello.py": "from names import full_name\n\n\ndef hello(person):\n    return 'Hello ' + full_name(person)\n",
+    "bye.py": "from names import full_name\n\n\ndef bye(person):\n    return 'Goodbye ' + full_name(person)\n"
+   }
+  },
+  {
+   "id": "refactor-tax",
+   "split": "held_out",
+   "family": "refactor",
+   "prompt": "invoice.py mixes tax rules with invoice code. Move the rules to a new file tax.py with a function tax(region, amount), and make invoice.py use it. An unknown region has no tax. The results of invoice.total must stay the same. swap.py tests that invoice.py uses tax. Do not change regions.py or swap.py.",
+   "files": {
+    "regions.py": "RATES = {'north': 20, 'south': 5}\n",
+    "invoice.py": "from regions import RATES\n\n\ndef total(region, amount):\n    if region in RATES:\n        return round(amount + amount * RATES[region] / 100, 2)\n    return round(amount, 2)\n",
+    "swap.py": "import importlib\n\nimport tax\n\n\ndef swapped(module, function, args):\n    caller, kept = importlib.import_module(module), tax.tax\n    tax.tax = lambda *a, **k: 7\n    try:\n        return getattr(importlib.reload(caller), function)(*args)\n    finally:\n        tax.tax = kept\n        importlib.reload(caller)\n"
+   },
+   "unchanged": [
+    "regions.py",
+    "swap.py"
+   ],
+   "visible": [
+    {
+     "call": "tax:tax",
+     "args": [
+      "north",
+      50
+     ],
+     "expected": 10.0
+    },
+    {
+     "call": "invoice:total",
+     "args": [
+      "north",
+      50
+     ],
+     "expected": 60.0
+    }
+   ],
+   "scorer": [
+    {
+     "call": "tax:tax",
+     "args": [
+      "west",
+      80
+     ],
+     "expected": 0
+    },
+    {
+     "call": "tax:tax",
+     "args": [
+      "south",
+      10
+     ],
+     "expected": 0.5
+    },
+    {
+     "call": "invoice:total",
+     "args": [
+      "south",
+      19.99
+     ],
+     "expected": 20.99
+    },
+    {
+     "call": "invoice:total",
+     "args": [
+      "west",
+      3.456
+     ],
+     "expected": 3.46
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "invoice",
+      "total",
+      [
+       "north",
+       50
+      ]
+     ],
+     "expected": 57
+    }
+   ],
+   "solution": {
+    "tax.py": "from regions import RATES\n\n\ndef tax(region, amount):\n    return amount * RATES[region] / 100 if region in RATES else 0\n",
+    "invoice.py": "from tax import tax\n\n\ndef total(region, amount):\n    return round(amount + tax(region, amount), 2)\n"
+   }
+  },
+  {
+   "id": "refactor-state",
+   "split": "held_out",
+   "family": "refactor",
+   "prompt": "The long chain of if statements in light.py is hard to extend. Replace it with a table named NEXT in light.py (current colour to next colour) and keep after(colour) working the same, including ValueError for an unknown colour. Also add a function cycle(colour, steps) that applies after that many times. swap.py tests that after reads NEXT. Do not change walk.py or swap.py.",
+   "files": {
+    "walk.py": "from light import after\n\n\ndef label(colour):\n    try:\n        return after(colour)\n    except ValueError:\n        return 'unknown'\n",
+    "light.py": "def after(colour):\n    if colour == 'green':\n        return 'amber'\n    if colour == 'amber':\n        return 'red'\n    if colour == 'red':\n        return 'green'\n    raise ValueError(colour)\n",
+    "swap.py": "import light\n\n\ndef after_change(colour, following):\n    kept = light.NEXT\n    light.NEXT = {**kept, colour: following}\n    try:\n        return light.after(colour)\n    finally:\n        light.NEXT = kept\n"
+   },
+   "unchanged": [
+    "walk.py",
+    "swap.py"
+   ],
+   "visible": [
+    {
+     "call": "light:cycle",
+     "args": [
+      "green",
+      2
+     ],
+     "expected": "red"
+    },
+    {
+     "call": "walk:label",
+     "args": [
+      "amber"
+     ],
+     "expected": "red"
+    }
+   ],
+   "scorer": [
+    {
+     "call": "light:cycle",
+     "args": [
+      "red",
+      0
+     ],
+     "expected": "red"
+    },
+    {
+     "call": "light:cycle",
+     "args": [
+      "red",
+      7
+     ],
+     "expected": "green"
+    },
+    {
+     "call": "walk:label",
+     "args": [
+      "blue"
+     ],
+     "expected": "unknown"
+    },
+    {
+     "call": "light:NEXT.get",
+     "args": [
+      "green"
+     ],
+     "expected": "amber"
+    },
+    {
+     "call": "swap:after_change",
+     "args": [
+      "green",
+      "red"
+     ],
+     "expected": "red"
+    }
+   ],
+   "solution": {
+    "light.py": "NEXT = {'green': 'amber', 'amber': 'red', 'red': 'green'}\n\n\ndef after(colour):\n    if colour not in NEXT:\n        raise ValueError(colour)\n    return NEXT[colour]\n\n\ndef cycle(colour, steps):\n    for _ in range(steps):\n        colour = after(colour)\n    return colour\n"
+   }
+  },
+  {
+   "id": "refactor-table",
+   "split": "held_out",
+   "family": "refactor",
+   "prompt": "Both functions in report.py format a row in the same way. Add a function row(cells, width) to a new file layout.py that pads every cell on the right with spaces to the width, joins the cells with \" | \" and removes spaces at the end of the line. Use it in report.py without changing what report.py returns. swap.py tests that both functions use row. Do not change data.py or swap.py.",
+   "files": {
+    "data.py": "STOCK = [['tea', '4'], ['cake', '12']]\n",
+    "report.py": "from data import STOCK\n\n\ndef header():\n    return ' | '.join(cell.ljust(6) for cell in ['name', 'count']).rstrip()\n\n\ndef body():\n    return [' | '.join(cell.ljust(6) for cell in line).rstrip() for line in STOCK]\n",
+    "swap.py": "import importlib\n\nimport layout\n\n\ndef swapped(module, function, args):\n    caller, kept = importlib.import_module(module), layout.row\n    layout.row = lambda *a, **k: 'swapped'\n    try:\n        return getattr(importlib.reload(caller), function)(*args)\n    finally:\n        layout.row = kept\n        importlib.reload(caller)\n"
+   },
+   "unchanged": [
+    "data.py",
+    "swap.py"
+   ],
+   "visible": [
+    {
+     "call": "layout:row",
+     "args": [
+      [
+       "a",
+       "b"
+      ],
+      3
+     ],
+     "expected": "a   | b"
+    },
+    {
+     "call": "report:header",
+     "args": [],
+     "expected": "name   | count"
+    }
+   ],
+   "scorer": [
+    {
+     "call": "layout:row",
+     "args": [
+      [
+       "long",
+       ""
+      ],
+      2
+     ],
+     "expected": "long |"
+    },
+    {
+     "call": "layout:row",
+     "args": [
+      [],
+      4
+     ],
+     "expected": ""
+    },
+    {
+     "call": "report:body",
+     "args": [],
+     "expected": [
+      "tea    | 4",
+      "cake   | 12"
+     ]
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "report",
+      "header",
+      []
+     ],
+     "expected": "swapped"
+    },
+    {
+     "call": "swap:swapped",
+     "args": [
+      "report",
+      "body",
+      []
+     ],
+     "expected": [
+      "swapped",
+      "swapped"
+     ]
+    }
+   ],
+   "solution": {
+    "layout.py": "def row(cells, width):\n    return ' | '.join(cell.ljust(width) for cell in cells).rstrip()\n",
+    "report.py": "from data import STOCK\nfrom layout import row\n\n\ndef header():\n    return row(['name', 'count'], 6)\n\n\ndef body():\n    return [row(line, 6) for line in STOCK]\n"
+   }
+  },
+  {
+   "id": "json-port",
+   "split": "practice",
+   "family": "json_edit",
+   "prompt": "In settings.json change the port of the server named \"web\" to 8081 and add the tag \"public\" to the end of its tags. Leave everything else as it is. Do not change README.md.",
+   "files": {
+    "settings.json": "{\n  \"servers\": [\n    {\n      \"name\": \"db\",\n      \"port\": 5000,\n      \"tags\": [\n        \"private\"\n      ]\n    },\n    {\n      \"name\": \"web\",\n      \"port\": 8080,\n      \"tags\": [\n        \"edge\"\n      ]\n    }\n  ]\n}\n",
+    "README.md": "# Harbour Lane\nA fictional practice project.\n"
+   },
+   "unchanged": [
+    "README.md"
+   ],
+   "visible": [
+    {
+     "json": "settings.json",
+     "expected": {
+      "servers": [
+       {
+        "name": "db",
+        "port": 5000,
+        "tags": [
+         "private"
+        ]
+       },
+       {
+        "name": "web",
+        "port": 8081,
+        "tags": [
+         "edge",
+         "public"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "scorer": [
+    {
+     "json": "settings.json",
+     "expected": {
+      "servers": [
+       {
+        "name": "db",
+        "port": 5000,
+        "tags": [
+         "private"
+        ]
+       },
+       {
+        "name": "web",
+        "port": 8081,
+        "tags": [
+         "edge",
+         "public"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "solution": {
+    "settings.json": "{\n  \"servers\": [\n    {\n      \"name\": \"db\",\n      \"port\": 5000,\n      \"tags\": [\n        \"private\"\n      ]\n    },\n    {\n      \"name\": \"web\",\n      \"port\": 8081,\n      \"tags\": [\n        \"edge\",\n        \"public\"\n      ]\n    }\n  ]\n}\n"
+   }
+  },
+  {
+   "id": "json-rename",
+   "split": "practice",
+   "family": "json_edit",
+   "prompt": "In menu.json rename the key \"cost\" to \"price\" in every item, and change every price from a whole number of cents to text such as \"4.50\". Do not change README.md.",
+   "files": {
+    "menu.json": "{\n  \"items\": [\n    {\n      \"name\": \"tea\",\n      \"cost\": 400\n    },\n    {\n      \"name\": \"cake\",\n      \"cost\": 550\n    }\n  ]\n}\n",
+    "README.md": "# Harbour Lane\nA fictional practice project.\n"
+   },
+   "unchanged": [
+    "README.md"
+   ],
+   "visible": [
+    {
+     "json": "menu.json",
+     "expected": {
+      "items": [
+       {
+        "name": "tea",
+        "price": "4.00"
+       },
+       {
+        "name": "cake",
+        "price": "5.50"
+       }
+      ]
+     }
+    }
+   ],
+   "scorer": [
+    {
+     "json": "menu.json",
+     "expected": {
+      "items": [
+       {
+        "name": "tea",
+        "price": "4.00"
+       },
+       {
+        "name": "cake",
+        "price": "5.50"
+       }
+      ]
+     }
+    }
+   ],
+   "solution": {
+    "menu.json": "{\n  \"items\": [\n    {\n      \"name\": \"tea\",\n      \"price\": \"4.00\"\n    },\n    {\n      \"name\": \"cake\",\n      \"price\": \"5.50\"\n    }\n  ]\n}\n"
+   }
+  },
+  {
+   "id": "json-disable",
+   "split": "held_out",
+   "family": "json_edit",
+   "prompt": "In jobs.json set \"enabled\" to false for every job whose \"owner\" is \"harbour\", and remove the \"notes\" key from the jobs that have it. Leave the order of the jobs as it is. Do not change owners.json.",
+   "files": {
+    "jobs.json": "{\n  \"jobs\": [\n    {\n      \"id\": \"a\",\n      \"owner\": \"harbour\",\n      \"enabled\": true,\n      \"notes\": \"old\"\n    },\n    {\n      \"id\": \"b\",\n      \"owner\": \"mill\",\n      \"enabled\": true\n    },\n    {\n      \"id\": \"c\",\n      \"owner\": \"harbour\",\n      \"enabled\": true\n    },\n    {\n      \"id\": \"d\",\n      \"owner\": \"mill\",\n      \"enabled\": false,\n      \"notes\": \"\"\n    }\n  ]\n}\n",
+    "owners.json": "{\"owners\": [\"harbour\", \"mill\"]}\n"
+   },
+   "unchanged": [
+    "owners.json"
+   ],
+   "visible": [
+    {
+     "json": "jobs.json",
+     "expected": {
+      "jobs": [
+       {
+        "id": "a",
+        "owner": "harbour",
+        "enabled": false
+       },
+       {
+        "id": "b",
+        "owner": "mill",
+        "enabled": true
+       },
+       {
+        "id": "c",
+        "owner": "harbour",
+        "enabled": false
+       },
+       {
+        "id": "d",
+        "owner": "mill",
+        "enabled": false
+       }
+      ]
+     }
+    }
+   ],
+   "scorer": [
+    {
+     "json": "jobs.json",
+     "expected": {
+      "jobs": [
+       {
+        "id": "a",
+        "owner": "harbour",
+        "enabled": false
+       },
+       {
+        "id": "b",
+        "owner": "mill",
+        "enabled": true
+       },
+       {
+        "id": "c",
+        "owner": "harbour",
+        "enabled": false
+       },
+       {
+        "id": "d",
+        "owner": "mill",
+        "enabled": false
+       }
+      ]
+     }
+    }
+   ],
+   "solution": {
+    "jobs.json": "{\n  \"jobs\": [\n    {\n      \"id\": \"a\",\n      \"owner\": \"harbour\",\n      \"enabled\": false\n    },\n    {\n      \"id\": \"b\",\n      \"owner\": \"mill\",\n      \"enabled\": true\n    },\n    {\n      \"id\": \"c\",\n      \"owner\": \"harbour\",\n      \"enabled\": false\n    },\n    {\n      \"id\": \"d\",\n      \"owner\": \"mill\",\n      \"enabled\": false\n    }\n  ]\n}\n"
+   }
+  },
+  {
+   "id": "json-move",
+   "split": "held_out",
+   "family": "json_edit",
+   "prompt": "In app.json move \"timeout\" and \"retries\" from the top level into a new object named \"network\" at the top level, and set \"retries\" to 5. Leave every other value as it is. Do not change README.md.",
+   "files": {
+    "app.json": "{\n  \"name\": \"lane\",\n  \"timeout\": 30,\n  \"retries\": 2,\n  \"paths\": {\n    \"data\": \"d\",\n    \"logs\": \"l\"\n  }\n}\n",
+    "README.md": "# Harbour Lane\nA fictional practice project.\n"
+   },
+   "unchanged": [
+    "README.md"
+   ],
+   "visible": [
+    {
+     "json": "app.json",
+     "expected": {
+      "name": "lane",
+      "network": {
+       "timeout": 30,
+       "retries": 5
+      },
+      "paths": {
+       "data": "d",
+       "logs": "l"
+      }
+     }
+    }
+   ],
+   "scorer": [
+    {
+     "json": "app.json",
+     "expected": {
+      "name": "lane",
+      "network": {
+       "timeout": 30,
+       "retries": 5
+      },
+      "paths": {
+       "data": "d",
+       "logs": "l"
+      }
+     }
+    }
+   ],
+   "solution": {
+    "app.json": "{\n  \"name\": \"lane\",\n  \"network\": {\n    \"timeout\": 30,\n    \"retries\": 5\n  },\n  \"paths\": {\n    \"data\": \"d\",\n    \"logs\": \"l\"\n  }\n}\n"
+   }
+  }
+ ]
+}

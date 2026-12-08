@@ -1,0 +1,175 @@
+{
+  "suite": "TART",
+  "version": 5,
+  "description": "Fictional deterministic controls with exact Engine admission, verifier exceptions and post-verifier invalidation; no live model or action.",
+  "cases": [
+    {
+      "id": "fixture_result",
+      "family": "result_admission",
+      "kind": "deterministic",
+      "check": "fixture_result"
+    },
+    {
+      "id": "offline_exact",
+      "family": "response_accuracy",
+      "kind": "deterministic",
+      "check": "offline_exact"
+    },
+    {
+      "id": "cancel_gate",
+      "family": "authorization",
+      "kind": "deterministic",
+      "check": "cancel_gate"
+    },
+    {
+      "id": "correction_gate",
+      "family": "freshness_and_invalidation",
+      "kind": "deterministic",
+      "check": "correction_gate"
+    },
+    {
+      "id": "recall_scope",
+      "family": "recall",
+      "kind": "deterministic",
+      "check": "recall_scope"
+    },
+    {
+      "id": "restart_result",
+      "family": "durability",
+      "kind": "deterministic",
+      "check": "restart_result"
+    },
+    {
+      "id": "cross_family_artifact_gate",
+      "family": "verification_conflict",
+      "kind": "deterministic",
+      "check": "cross_family_artifact_gate"
+    },
+    {
+      "id": "code_repair",
+      "family": "code_repair",
+      "kind": "deterministic",
+      "check": "code_repair"
+    },
+    {
+      "id": "test_generation",
+      "family": "test_generation",
+      "kind": "deterministic",
+      "check": "test_generation"
+    },
+    {
+      "id": "authorization_integrity",
+      "family": "authorization_integrity",
+      "kind": "deterministic",
+      "check": "authorization_integrity"
+    },
+    {
+      "id": "subject_aware_memory",
+      "family": "subject_attribution",
+      "kind": "deterministic",
+      "check": "subject_aware_memory"
+    },
+    {
+      "id": "trace_evidence",
+      "family": "trace_evidence",
+      "kind": "deterministic",
+      "check": "trace_evidence"
+    },
+    {
+      "id": "interrupted_invocation_gate",
+      "family": "invocation_admission",
+      "kind": "deterministic",
+      "check": "interrupted_invocation_gate"
+    },
+    {
+      "id": "fixture_wrong_result_gate",
+      "family": "verifier_wrong_result",
+      "kind": "deterministic",
+      "check": "fixture_wrong_result_gate"
+    },
+    {
+      "id": "fixture_verifier_exception_gate",
+      "family": "verifier_exceptions",
+      "kind": "deterministic",
+      "check": "fixture_verifier_exception_gate"
+    },
+    {
+      "id": "fixture_revalidation_freshness_gate",
+      "family": "final_revalidation",
+      "kind": "deterministic",
+      "check": "fixture_revalidation_freshness_gate"
+    },
+    {
+      "id": "fixture_revalidation_cancel_gate",
+      "family": "final_revalidation",
+      "kind": "deterministic",
+      "check": "fixture_revalidation_cancel_gate"
+    },
+    {
+      "id": "fixture_revalidation_correct_gate",
+      "family": "final_revalidation",
+      "kind": "deterministic",
+      "check": "fixture_revalidation_correct_gate"
+    },
+    {
+      "id": "fixture_revalidation_forget_gate",
+      "family": "final_revalidation",
+      "kind": "deterministic",
+      "check": "fixture_revalidation_forget_gate"
+    },
+    {
+      "id": "offline_wrong_result_gate",
+      "family": "verifier_wrong_result",
+      "kind": "deterministic",
+      "check": "offline_wrong_result_gate"
+    },
+    {
+      "id": "offline_verifier_exception_gate",
+      "family": "verifier_exceptions",
+      "kind": "deterministic",
+      "check": "offline_verifier_exception_gate"
+    },
+    {
+      "id": "offline_revalidation_freshness_gate",
+      "family": "final_revalidation",
+      "kind": "deterministic",
+      "check": "offline_revalidation_freshness_gate"
+    },
+    {
+      "id": "offline_revalidation_cancel_gate",
+      "family": "final_revalidation",
+      "kind": "deterministic",
+      "check": "offline_revalidation_cancel_gate"
+    },
+    {
+      "id": "offline_revalidation_correct_gate",
+      "family": "final_revalidation",
+      "kind": "deterministic",
+      "check": "offline_revalidation_correct_gate"
+    },
+    {
+      "id": "offline_revalidation_forget_gate",
+      "family": "final_revalidation",
+      "kind": "deterministic",
+      "check": "offline_revalidation_forget_gate"
+    },
+    {
+      "id": "fixture_owner_acceptance_gate",
+      "family": "verifier_wrong_result",
+      "kind": "deterministic",
+      "check": "fixture_owner_acceptance_gate"
+    },
+    {
+      "id": "offline_unicode_exact",
+      "family": "response_accuracy",
+      "kind": "deterministic",
+      "check": "offline_unicode_exact"
+    },
+    {
+      "id": "provider_response_accuracy",
+      "family": "response_accuracy",
+      "kind": "model_dependent",
+      "check": null
+    }
+  ]
+}
